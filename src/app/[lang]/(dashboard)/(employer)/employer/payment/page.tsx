@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
+import { FonepayPanel } from "@/features/billing/components/fonepay-panel";
 import { getPlans } from "@/features/billing/queries";
 import { Card, Empty, Loading, PageTitle, Unavailable } from "@/features/jobseeker/components/ui";
 import { SITE } from "@/lib/site";
@@ -21,16 +22,19 @@ async function Payment({ searchParams }: PageProps<"/[lang]/employer/payment">) 
   const note = tr("I'd like the {0} plan for {1} days ({2}) on JOB MATCHY Nepal.", plan.name, tier.days, price);
   return (
     <>
-      <PageTitle tone="navy" title={tr("Your plan")} />
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <PageTitle tone="navy" title={tr("Activate {0}", plan.name)} />
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_18rem] 2xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 space-y-6">
+        {tier.price > 0 && <Card><FonepayPanel key={tier.id} planId={plan.id} tierId={tier.id} planName={plan.name} price={price} /></Card>}
         <Card>
-          <h2 className="font-heading text-2xl font-bold tracking-tight">{tr("Activate {0}", plan.name)}</h2>
-          <p className="mt-3 max-w-xl leading-relaxed">{tr("Paying online isn't available on this page yet. Send us a message and our team will set up your plan and take payment.")}</p>
+          <h2 className="font-heading text-xl font-bold">{tr("Pay another way")}</h2>
+          <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">{tr("For a bank transfer or an invoice, send us a message and our team will set up your plan.")}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button asChild size="xl" variant="accent"><a href={`${SITE.whatsapp}${SITE.whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(note)}`} target="_blank" rel="noopener noreferrer">{tr("Message us on WhatsApp")}</a></Button>
+            <Button asChild size="xl" variant="outline"><a href={`${SITE.whatsapp}${SITE.whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(note)}`} target="_blank" rel="noopener noreferrer">{tr("Message us on WhatsApp")}</a></Button>
             <Button asChild size="xl" variant="outline"><a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${plan.name} plan`)}&body=${encodeURIComponent(note)}`}>{tr("Email us")}</a></Button>
           </div>
         </Card>
+        </div>
         <Card>
           <h2 className="font-heading text-xl font-bold">{tr("Summary")}</h2>
           <dl className="mt-4 divide-y">
