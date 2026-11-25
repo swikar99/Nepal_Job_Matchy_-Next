@@ -21,7 +21,7 @@ export function LanguageSwitch({ className, dark, short }: { className?: string;
         window.location.assign(path + window.location.search + window.location.hash);
       }}
       className={cn(
-        "flex h-10 items-center gap-1.5 rounded-full px-3 text-[0.95rem] font-semibold normal-case whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "flex h-10 items-center gap-1.5 rounded-full max-md:min-h-11 px-3 text-[0.95rem] font-semibold normal-case whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         dark ? "text-primary-100 hover:bg-white/10 hover:text-white" : "text-foreground/80 hover:bg-primary-50 hover:text-primary",
         className,
       )}

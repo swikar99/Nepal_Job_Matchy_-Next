@@ -12,15 +12,15 @@ export function SiteHeader() {
   const tr = useT();
   return (
     <header className="sticky top-0 z-40 border-b border-primary-900/5 bg-background/90 backdrop-blur-md">
-      <Container className="flex h-18 items-center justify-between gap-4">
-        <Link href="/" aria-label={tr("JOB MATCHY Nepal home")} className="shrink-0">
-          <Image src="/images/logo.webp" alt="" width={473} height={173} preload className="h-10 w-auto" />
+      <Container className="flex h-18 items-center justify-between gap-2 sm:gap-4">
+        <Link href="/" aria-label={tr("JOB MATCHY Nepal home")} className="flex min-h-11 shrink-0 items-center">
+          <Image src="/images/logo.webp" alt="" width={473} height={173} preload className="h-10 w-auto max-[22rem]:h-9" />
         </Link>
         <nav aria-label={tr("Main")} className="hidden xl:block">
           <MainNav />
         </nav>
-        <div className="flex items-center gap-2 uppercase max-[22rem]:gap-1 **:data-[slot=button]:text-[0.95rem] **:data-[slot=button]:font-semibold **:data-[slot=button]:tracking-[0.02em] min-[90rem]:**:data-[slot=button]:text-base">
-          <LanguageSwitch short className="max-sm:size-10 max-sm:justify-center max-sm:px-0 max-[22rem]:hidden" />
+        <div className="group/bar flex items-center gap-1 uppercase sm:gap-2 **:data-[slot=button]:text-[0.95rem] **:data-[slot=button]:font-semibold **:data-[slot=button]:tracking-[0.02em] min-[90rem]:**:data-[slot=button]:text-base">
+          <LanguageSwitch short className="max-md:h-11 max-sm:w-11 max-sm:justify-center max-sm:px-0 max-[24rem]:group-has-[[data-account=out]]/bar:hidden max-[27rem]:group-has-[[data-account=in]]/bar:hidden" />
           <Suspense fallback={<SignedOutLinks />}><AccountLinks /></Suspense>
           <MobileNav links={<MobileLinks />} account={<Suspense fallback={<SignedOutMenu />}><AccountMenu /></Suspense>} />
         </div>

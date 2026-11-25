@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto w-full flex-1 px-5 py-20 sm:w-[80%] sm:px-0">
+      <main id="main" className="mx-auto w-[min(100%-2rem,64rem)] flex-1 py-12 sm:w-[max(80%,min(100%-3rem,64rem))] sm:py-20 lg:w-[max(80%,min(100%-4rem,64rem))]">
         <JobsMessage as="h1" title={tr("This page doesn't exist")} text={tr("The address may be wrong, or the page may have moved.")} action={{ label: "Go to the home page", href: "/" }} />
       </main>
       <SiteFooter />

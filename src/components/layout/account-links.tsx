@@ -12,7 +12,7 @@ export function SignedOutLinks() {
     <>
       <Button asChild variant="ghost" size="lg" className="hidden h-10 rounded-full px-4 sm:inline-flex"><Link href="/jobseeker-login">{tr("Log in")}</Link></Button>
       <Button asChild variant="outline" size="lg" className="hidden h-10 rounded-full px-4 sm:inline-flex"><Link href="/jobseeker-register">{tr("Sign up")}</Link></Button>
-      <Button asChild size="lg" className={cn("h-10 rounded-full px-5 max-[22rem]:px-3", tr.lang === "ne" && "max-sm:hidden")}><Link href="/login">{tr("Post a job")}</Link></Button>
+      <Button asChild size="lg" className={cn("h-10 rounded-full px-3.5 sm:px-5", tr.lang === "ne" && "max-sm:hidden")}><Link href="/login" data-account={tr.lang === "ne" ? undefined : "out"}>{tr("Post a job")}</Link></Button>
     </>
   );
 }
@@ -21,7 +21,7 @@ export async function AccountLinks() {
   const tr = await getT();
   const role = await peekSession();
   if (!role) return <SignedOutLinks />;
-  return <Button asChild size="lg" className={cn("h-10 rounded-full px-5 max-[22rem]:px-3", tr.lang === "ne" && "max-sm:hidden")}><Link href={HOME[role]}>{tr("My dashboard")}</Link></Button>;
+  return <Button asChild size="lg" className={cn("h-10 rounded-full px-3 max-[22rem]:text-sm! sm:px-5", tr.lang === "ne" && "max-sm:hidden")}><Link href={HOME[role]} data-account={tr.lang === "ne" ? undefined : "in"}>{tr("My dashboard")}</Link></Button>;
 }
 
 export function SignedOutMenu() {

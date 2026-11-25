@@ -12,14 +12,15 @@ async function Copyright() {
   return <p>{tr("© {0} {1} All rights reserved.", new Date().getFullYear(), SITE.company)}</p>;
 }
 
-const link = "text-primary-100 transition-colors hover:text-white";
+// Tall enough to tap on phones.
+const link = "inline-flex items-center text-primary-100 transition-colors hover:text-white max-md:min-h-11 max-md:min-w-11";
 
 export function SiteFooter() {
   const tr = useT();
   return (
     <footer className="bg-primary-900 text-sm text-primary-100">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
-        <div className="max-w-sm space-y-4">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10">
+        <div className="col-span-2 max-w-sm space-y-4 lg:col-span-1">
           <p className="font-heading text-xl font-bold text-white">{tr("JOB MATCHY Nepal")}</p>
           <p>{tr("Connecting job seekers and employers across all 77 districts of Nepal.")}</p>
           <p className="text-primary-200">
@@ -36,14 +37,14 @@ export function SiteFooter() {
         {FOOTER_NAV.map(({ title, links }) => (
           <nav key={title} aria-label={tr(title)}>
             <h2 className="mb-4 font-heading text-base font-semibold text-white">{tr(title)}</h2>
-            <ul className="space-y-2.5">
+            <ul className="md:space-y-2.5">
               <FooterLinks links={links} className={link} />
             </ul>
           </nav>
         ))}
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="mb-4 font-heading text-base font-semibold text-white">{tr("Get in touch")}</h2>
-          <ul className="space-y-2.5">
+          <ul className="md:space-y-2.5">
             <li>{tr(SITE.address)}</li>
             <li><a href={`mailto:${SITE.email}`} className={link}>{SITE.email}</a></li>
             {SITE.phones.map(({ label, href }) => (

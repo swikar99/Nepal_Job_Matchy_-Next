@@ -21,13 +21,13 @@ export function MobileNav({ links, account }: { links: React.ReactNode; account:
           <MenuIcon className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent className="overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="uppercase">{tr("Menu")}</SheetTitle>
           <SheetDescription className="sr-only">{tr("Site pages and account links")}</SheetDescription>
         </SheetHeader>
         <nav aria-label={tr("Mobile")} className="flex flex-col px-4" onClick={closeOnLink}>{links}</nav>
-        <div className="mt-auto flex flex-col gap-2 p-4 tracking-[0.02em] uppercase" onClick={closeOnLink}>
+        <div className="mt-auto flex flex-col gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] tracking-[0.02em] uppercase" onClick={closeOnLink}>
           {account}
           <LanguageSwitch className="h-12 justify-center border" />
         </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono, Mukta } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Toaster } from "@/components/ui/sonner";
@@ -13,6 +13,9 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
 const mukta = Mukta({ variable: "--font-mukta", weight: ["400", "500", "600", "700"], subsets: ["devanagari", "latin"], preload: false });
+
+// "cover" lets fixed bars measure the phone's safe areas.
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 
@@ -31,7 +34,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const page = (
     <>
       <TooltipProvider>{children}</TooltipProvider>
-      <Toaster theme="light" />
+      {/* On phones, above the dashboard's bottom bar. */}
+      <Toaster theme="light" mobileOffset={{ bottom: "calc(5.5rem + env(safe-area-inset-bottom))" }} />
     </>
   );
   return (
