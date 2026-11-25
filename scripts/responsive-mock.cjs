@@ -27,6 +27,16 @@ const person = (i) => ({
   full_name: i % 2 ? "Sita Rai" : "Bishnu Prasad Chaudhary Tharu Shrestha", phone: "+977 9800000000", current_job_title: LONG, highest_education: "Bachelor's Degree", field_of_study: "Business Administration",
   area: "New Baneshwor", city: "Kathmandu Metropolitan City", bio: BIO, skills: SKILLS,
 });
+/** As ApplicantDetailSerializer sends it: ids for the job and applicant, and the profile beside them. */
+const application = (i) => ({
+  id: i + 1, slug: `application-${i + 1}`, job: 1, applicant: 100 + i, applicant_email: MAIL, status: ["applied", "shortlisted", "hired", "rejected"][i % 4], applied_at: day(-i), cover_letter: BIO, match_score: 87 - i, profile_video_resume: 1,
+  profile_video_resume_detail: i % 2 ? null : { id: 1, title: "Hello", video_url: "/media/videos/test.mp4", duration_seconds: 50 },
+  applicant_profile: {
+    full_name: person(i).full_name, phone: "+977 9800000000", user_email: MAIL, skills: SKILLS, bio: BIO, area: "New Baneshwor", municipality_detail: { name: "Kathmandu Metropolitan City" }, district_detail: { name: "Kathmandu" },
+    educations: [{ degree: "Bachelor's Degree", field_of_study: "Business Administration", institution: "Tribhuvan University", start_year: 2015, graduation_year: 2019 }],
+    work_experiences: [{ job_title: LONG, company_name: COMPANY, start_date: "2019-01-01", is_current: true }], languages: [{ language: "Nepali" }, { language: "English" }], job_preference: { current_job_title: [LONG] },
+  },
+});
 const applicant = (i) => ({
   id: i + 1, application_id: i + 1, application: i + 1, applicant: person(i), applicant_email: MAIL, status: ["applied", "reviewed", "shortlisted", "hired", "rejected"][i % 5],
   job: { title: LONG, slug: "test-job-1", employer_name: COMPANY, location_name: "Kathmandu" }, applied_at: day(-i), created_at: day(-i), cover_letter: BIO, match_score: 87 - i,
@@ -63,7 +73,7 @@ const ROUTES = [
   [/^\/api\/notifications\/unread-count\/$/, () => ({ count: 128 })],
   [/^\/api\/chat\/unread-count\/$/, () => ({ total_unread: 12 })],
   [/^\/api\/notifications\/preferences\/$/, () => ({ email_notifications: true, inapp_messages: true, email_application_status_updates: false, inapp_job_recommendations: true })],
-  [/^\/api\/notifications\/$/, () => list(rep(6, (i) => ({ id: i + 1, type: "application", title: i % 2 ? "New message" : `Your application for ${LONG} was reviewed`, message: BIO, is_read: i > 2, created_at: day(-i), job_slug: "test-job-1" })))],
+  [/^\/api\/notifications\/$/, () => list(rep(6, (i) => ({ type: "application", title: i % 2 ? "New message" : `Your application for ${LONG} was reviewed`, message: BIO, is_read: i > 2, created_at: day(-i), job_slug: "test-job-1" })))],
   [/^\/api\/referral\/my-code\/$/, () => ({ code: "JOBMATCHY-REFERRAL-2026", referral_link: "https://jobmatchynepal.com/register?ref=JOBMATCHY-REFERRAL-2026-WITH-A-LONG-CODE", total_referrals: 7, recent_referrals: rep(4, (i) => ({ referred_user_name: person(i).full_name, created_at: day(-i) })) })],
   [/^\/api\/matching\/jobs\/$/, () => ({ matches: rep(6, (i) => ({ job: job(i), overall_score: 92 - i * 5, score_breakdown: { skills_match: 90, location_match: 70, experience_level: 60, salary_expectation: 80 } })) })],
   [/^\/api\/matching\/candidates\//, () => ({ matches: [] })],
@@ -72,9 +82,9 @@ const ROUTES = [
   [/^\/api\/jobs\/[\w-]+\/$/, () => ({ ...job(0), is_applied: false, employer: { description: BIO, website: company.website, address: "Kathmandu" } })],
   [/^\/api\/applications\/$/, () => list(rep(10, applicant))],
   [/^\/api\/employer\/jobs\/$/, () => list(rep(8, job))],
-  [/^\/api\/employer\/jobs\/[\w-]+\/applications\/$/, () => ({ applications: rep(6, applicant) })],
+  [/^\/api\/employer\/jobs\/[\w-]+\/applications\/$/, (url) => { const job = Number(url.pathname.match(/test-job-(\d+)/)?.[1] ?? 1); return rep(3, (i) => ({ ...application(i + job * 10), job })); }],
   [/^\/api\/employer\/jobs\/[\w-]+\/$/, () => job(0)],
-  [/^\/api\/employer\/saved-applicants\/$/, () => ({ saved_applicants: rep(4, applicant) })],
+  [/^\/api\/employer\/saved-applicants\/$/, () => (rep(4, (i) => ({ id: 50 + i, application_id: i + 1, applicant_name: person(i).full_name, applicant_email: MAIL, applicant_profile: application(i).applicant_profile, job_title: LONG, applied_at: day(-i), application_status: application(i).status })))],
   [/^\/api\/employer\/subscriptions\/available\/$/, () => ({ subscriptions: [plan(0)] })],
   [/^\/api\/subscriptions\/$/, () => list(rep(3, plan))],
   [/^\/api\/dashboard\/employer-counts\/$/, () => ({ total_jobs_posted: 128, total_unique_views: 123456, total_applications: 4821, successful_hires: 37 })],
@@ -82,17 +92,27 @@ const ROUTES = [
   [/^\/api\/chat\/rooms\/\d+\/messages\/$/, () => list(rep(24, message))],
 ];
 
+let checks = 0;
+const pay = (status) => ({ id: 1, amount: "2000.00", reference_label: "JMN0TEST0TEST01", qr_message: "TEST-ONLY-NOT-A-REAL-PAYMENT-".repeat(6), status, created_at: new Date().toISOString() });
 const answer = (status, body) => Promise.resolve(new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } }));
 
 globalThis.fetch = function fetch(input, init) {
   const url = new URL(typeof input === "string" ? input : (input.url ?? input));
   if (url.origin !== API) return real(input, init);
   const method = (init?.method ?? input.method ?? "GET").toUpperCase();
+  if (method === "POST") {
+    // Fonepay, pretended: the third status check finds the payment.
+    if (url.pathname === "/api/subscriptions/") return answer(201, { id: 900 });
+    if (url.pathname === "/api/payments/fonepay/initiate/") { checks = 0; return answer(201, pay("pending")); }
+    if (url.pathname.startsWith("/api/payments/fonepay/status/")) return answer(200, pay(++checks >= 3 ? "success" : "pending"));
+  }
   if (method !== "GET" && method !== "HEAD") return answer(503, { detail: "Writes are blocked in this test server." });
   if (url.pathname === "/api/auth/csrf/") return answer(200, {});
   const auth = new Headers(init?.headers ?? input.headers).get("authorization") ?? "";
   if (!auth) return real(input, init);
+  // The real API keeps this list for job seekers.
+  if (url.pathname === "/api/applications/" && auth.includes("mock-employer")) return answer(403, { detail: "Not allowed." });
   // A signed-in read never leaves this machine.
   const found = auth.includes("mock-") && ROUTES.find(([path]) => path.test(url.pathname));
-  return found ? answer(200, found[1]()) : answer(404, { detail: `No mock for ${url.pathname}` });
+  return found ? answer(200, found[1](url)) : answer(404, { detail: `No mock for ${url.pathname}` });
 };

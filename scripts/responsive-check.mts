@@ -90,6 +90,12 @@ function inspect(phone: boolean): Finding[] {
     }
   }
 
+  // A top bar too wide for its row can stay on screen and still stick out of the page.
+  for (const row of document.querySelectorAll("header > div")) {
+    const edge = row.getBoundingClientRect().right;
+    for (const child of row.children) if (shown(child) && child.getBoundingClientRect().right > edge + 1) found.push({ kind: "outside", what: `${name(child)} sticks out of the header by ${Math.round(child.getBoundingClientRect().right - edge)}px` });
+  }
+
   // Controls drawn on top of one another.
   const controls = all.filter((el) => el.matches("a[href], button, summary, input, select, textarea, [role=button], [role=combobox]") && !el.closest("[aria-hidden=true]"));
   const boxed = controls.filter((el) => !/inline$/.test(getComputedStyle(el).display) && getComputedStyle(el, "::after").position !== "absolute");
