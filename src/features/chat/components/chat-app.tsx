@@ -60,9 +60,9 @@ export function ChatApp({ roomId, base, empty, start }: { roomId: number | null;
   const room = rooms?.find((r) => r.id === roomId) ?? null;
 
   return (
-    <div className="grid h-[calc(100dvh-13rem)] min-h-[28rem] overflow-hidden rounded-[2rem] border bg-card shadow-soft lg:h-[calc(100dvh-9.5rem)] lg:grid-cols-[20rem_1fr]">
-      <div className={cn("flex min-h-0 flex-col border-r", roomId && "max-lg:hidden")}>
-        <h1 className="bg-stage px-6 py-6 font-heading text-3xl font-bold tracking-tight text-white">{tr("Chat")}</h1>
+    <div className="grid h-[calc(100dvh-12.25rem-env(safe-area-inset-bottom))] min-h-[24rem] grid-cols-1 sm:h-[calc(100dvh-13.5rem)] overflow-hidden rounded-3xl border bg-card shadow-soft sm:rounded-[2rem] lg:h-[calc(100dvh-9.5rem)] lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)]">
+      <div className={cn("flex min-h-0 min-w-0 flex-col lg:border-r", roomId && "max-lg:hidden")}>
+        <h1 className="bg-stage px-5 py-4 font-heading text-2xl sm:px-6 sm:py-6 sm:text-3xl font-bold tracking-tight text-white">{tr("Chat")}</h1>
         <RoomList rooms={rooms} failed={failed} current={roomId} base={base} empty={tr(empty)} />
       </div>
       <div className={cn("min-h-0 min-w-0", !roomId && "max-lg:hidden")}>
@@ -142,13 +142,13 @@ function Conversation({ id, room, base, first }: { id: number; room: Room | null
   const closed = room !== null && !room.canChat;
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-3 border-b px-4 py-3 sm:px-6">
-        <Link href={base} aria-label={tr("Back to conversations")} className="flex size-10 items-center justify-center rounded-full outline-none hover:bg-primary-50 focus-visible:ring-3 focus-visible:ring-ring/50 lg:hidden"><ArrowLeftIcon className="size-5" /></Link>
+      <div className="flex items-center gap-3 border-b px-3 py-2 sm:px-6 sm:py-3">
+        <Link href={base} aria-label={tr("Back to conversations")} className="flex size-11 shrink-0 items-center justify-center rounded-full outline-none hover:bg-primary-50 focus-visible:ring-3 focus-visible:ring-ring/50 lg:hidden"><ArrowLeftIcon className="size-5" /></Link>
         <Avatar name={name} photo={room?.photo ?? null} size={44} />
         <div className="min-w-0"><h2 className="truncate font-heading text-lg font-bold">{name}</h2>{room?.jobTitle && <p className="truncate text-sm text-muted-foreground">{room.jobTitle}</p>}</div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto bg-primary-100/60 p-4 sm:p-6" role="log" aria-label={tr("Messages with {0}", name)}>
+      <div className="min-h-0 flex-1 overflow-y-auto bg-primary-100/60 p-3 sm:p-6" role="log" aria-label={tr("Messages with {0}", name)}>
         {!messages && <p role="status" className="text-center text-muted-foreground">{failed === "session" ? tr("Your session has ended. Log in again.") : failed ? tr("Messages aren't loading. We'll keep trying.") : tr("Loading messages…")}</p>}
         {messages?.length === 0 && drafts.length === 0 && <p className="text-center text-muted-foreground">{tr("Say hello to start the conversation.")}</p>}
         <ol className="space-y-2">
@@ -158,7 +158,7 @@ function Conversation({ id, room, base, first }: { id: number; room: Room | null
               <li key={m.id}>
                 {newDay && m.at && <p className="py-3 text-center text-sm text-muted-foreground">{tr(at(day, m.at))}</p>}
                 <div className={cn("flex", m.mine && "justify-end")}>
-                  <div className={cn("max-w-[80%] rounded-2xl px-4 py-2.5 sm:max-w-[70%]", m.mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md bg-card shadow-soft")}>
+                  <div className={cn("max-w-[85%] rounded-2xl px-4 py-2.5 sm:max-w-[70%]", m.mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md bg-card shadow-soft")}>
                     <span className="sr-only">{m.mine ? tr("You") : name}: </span>
                     {m.attachment && <a href={m.attachment.url} target="_blank" rel="noopener noreferrer" className="mb-1 flex items-center gap-2 font-semibold underline underline-offset-2"><PaperclipIcon aria-hidden className="size-4 shrink-0" /><span className="break-all">{m.attachment.name}</span></a>}
                     {m.text && <p className="break-words whitespace-pre-line">{m.text}</p>}
@@ -170,10 +170,10 @@ function Conversation({ id, room, base, first }: { id: number; room: Room | null
           })}
           {drafts.map((d) => (
             <li key={`draft-${d.key}`} className="flex flex-col items-end gap-1">
-              <p className={cn("max-w-[80%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 break-words whitespace-pre-line text-white opacity-60 sm:max-w-[70%]", d.failed && "bg-destructive")}>{d.text}</p>
+              <p className={cn("max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 break-words whitespace-pre-line text-white opacity-60 sm:max-w-[70%]", d.failed && "bg-destructive")}>{d.text}</p>
               {d.failed ? (
                 <p role="alert" className="text-sm text-destructive">{d.failed}{" "}
-                  <button type="button" className="font-semibold underline" onClick={() => { setText(d.text); setDrafts((all) => all.filter((x) => x.key !== d.key)); }}>{tr("Edit and resend")}</button>
+                  <button type="button" className="min-h-11 font-semibold underline" onClick={() => { setText(d.text); setDrafts((all) => all.filter((x) => x.key !== d.key)); }}>{tr("Edit and resend")}</button>
                 </p>
               ) : <p className="text-xs text-muted-foreground">{tr("Sending…")}</p>}
             </li>
@@ -183,18 +183,18 @@ function Conversation({ id, room, base, first }: { id: number; room: Room | null
       </div>
 
       {closed ? <p className="border-t p-5 text-center text-muted-foreground">{tr("This conversation is closed.")}</p> : (
-        <form onSubmit={(e) => { e.preventDefault(); send(); }} className="border-t p-3 sm:p-4">
+        <form onSubmit={(e) => { e.preventDefault(); send(); }} className="border-t p-2 sm:p-4">
           {file && (
             <p className="mb-2 flex w-fit max-w-full items-center gap-2 rounded-full bg-primary-50 py-1.5 pr-2 pl-4 text-sm"><span className="truncate">{file.name}</span>
-              <button type="button" aria-label={tr("Remove attachment")} onClick={() => setFile(null)} className="rounded-full p-1 hover:bg-primary-100"><XIcon className="size-4" /></button></p>
+              <button type="button" aria-label={tr("Remove attachment")} onClick={() => setFile(null)} className="relative shrink-0 rounded-full p-1 after:absolute after:-inset-2.5 hover:bg-primary-100"><XIcon className="size-4" /></button></p>
           )}
-          <div className="flex items-end gap-2">
-            <button type="button" aria-label={tr("Attach a file")} onClick={() => picker.current?.click()} className="flex size-12 shrink-0 items-center justify-center rounded-full outline-none hover:bg-primary-50 focus-visible:ring-3 focus-visible:ring-ring/50"><PaperclipIcon className="size-5" /></button>
+          <div className="flex items-end gap-1.5 sm:gap-2">
+            <button type="button" aria-label={tr("Attach a file")} onClick={() => picker.current?.click()} className="flex size-11 shrink-0 items-center justify-center rounded-full outline-none hover:bg-primary-50 max-sm:mb-0.5 sm:size-12 focus-visible:ring-3 focus-visible:ring-ring/50"><PaperclipIcon className="size-5" /></button>
             <input ref={picker} type="file" hidden accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => { setFile(e.target.files?.[0] ?? null); e.target.value = ""; }} />
             <label htmlFor="chat-message" className="sr-only">{tr("Message")}</label>
             <textarea id="chat-message" rows={1} value={text} maxLength={5000} placeholder={tr("Write a message")} onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }}
-              className="field-sizing-content max-h-36 min-h-12 flex-1 resize-none rounded-2xl border border-input bg-background px-4 py-3 shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50" />
+              className="field-sizing-content max-h-36 min-h-12 min-w-0 flex-1 resize-none rounded-2xl border border-input bg-background px-4 py-3 shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50" />
             <button type="submit" aria-label={tr("Send message")} disabled={pending || (!text.trim() && !file)} className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-white outline-none hover:bg-primary-600 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40"><SendIcon className="size-5" /></button>
           </div>
         </form>
