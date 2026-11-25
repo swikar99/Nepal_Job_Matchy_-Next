@@ -1,8 +1,124 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+/* JobMatchy brand theme */
+@theme {
+  --breakpoint-xs: 20rem;
+  --breakpoint-3xl: 120rem;
+  --breakpoint-4xl: 160rem;
+
+  --color-matchy-blue: #004d80;
+  --color-matchy-blue-50: #e8f4fb;
+  --color-matchy-blue-100: #cce4f5;
+  --color-matchy-blue-200: #99caeb;
+  --color-matchy-blue-300: #66afe1;
+  --color-matchy-blue-400: #3395d7;
+  --color-matchy-blue-500: #0072b8;
+  --color-matchy-blue-600: #005c96;
+  --color-matchy-blue-700: #004d80;
+  --color-matchy-blue-800: #003a61;
+  --color-matchy-blue-900: #00253d;
+
+  --color-matchy-sky: #56c1ff;
+  --color-matchy-sky-50: #eefaff;
+  --color-matchy-sky-100: #d8f3ff;
+  --color-matchy-sky-200: #b0e8ff;
+  --color-matchy-sky-300: #78d6ff;
+  --color-matchy-sky-400: #56c1ff;
+  --color-matchy-sky-500: #1aa8f0;
+  --color-matchy-sky-600: #0088cc;
+  --color-matchy-sky-700: #006ba6;
+  --color-matchy-sky-800: #005787;
+  --color-matchy-sky-900: #004570;
+
+  --color-matchy-yellow: #f2c94c;
+  --color-matchy-yellow-50: #fffbeb;
+  --color-matchy-yellow-100: #fef3c7;
+  --color-matchy-yellow-200: #fde68a;
+  --color-matchy-yellow-300: #f2c94c;
+  --color-matchy-yellow-400: #f0b429;
+  --color-matchy-yellow-500: #d4990f;
+  --color-matchy-yellow-600: #b07a0c;
+  --color-matchy-yellow-700: #8c5e09;
+  --color-matchy-yellow-800: #684507;
+  --color-matchy-yellow-900: #442c04;
+
+  --color-primary-50: var(--color-matchy-blue-50);
+  --color-primary-100: var(--color-matchy-blue-100);
+  --color-primary-200: var(--color-matchy-blue-200);
+  --color-primary-300: var(--color-matchy-blue-300);
+  --color-primary-400: var(--color-matchy-blue-400);
+  --color-primary-500: var(--color-matchy-blue-500);
+  --color-primary-600: var(--color-matchy-blue-600);
+  --color-primary-700: var(--color-matchy-blue-700);
+  --color-primary-800: var(--color-matchy-blue-800);
+  --color-primary-900: var(--color-matchy-blue-900);
+
+  --color-secondary-50: var(--color-matchy-sky-50);
+  --color-secondary-100: var(--color-matchy-sky-100);
+  --color-secondary-200: var(--color-matchy-sky-200);
+  --color-secondary-300: var(--color-matchy-sky-300);
+  --color-secondary-400: var(--color-matchy-sky-400);
+  --color-secondary-500: var(--color-matchy-sky-500);
+  --color-secondary-600: var(--color-matchy-sky-600);
+  --color-secondary-700: var(--color-matchy-sky-700);
+  --color-secondary-800: var(--color-matchy-sky-800);
+  --color-secondary-900: var(--color-matchy-sky-900);
+
+  --background-image-gradient-primary: linear-gradient(135deg, #56c1ff 0%, #004d80 100%);
+  --background-image-gradient-sky: linear-gradient(135deg, #56c1ff 0%, #0072b8 100%);
+  --background-image-gradient-yellow: linear-gradient(135deg, #f2c94c 0%, #f0b429 100%);
+  --background-image-gradient-light: linear-gradient(135deg, #ffffff 0%, #e8f4fb 100%);
+  --background-image-gradient-hero: linear-gradient(135deg, #004d80 0%, #0072b8 50%, #56c1ff 100%);
+
+  /* Depth, tinted with the brand navy instead of grey. */
+  --shadow-soft: 0 1px 2px rgb(0 37 61 / 0.04), 0 6px 20px -8px rgb(0 37 61 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(0 37 61 / 0.04), 0 22px 44px -18px rgb(0 37 61 / 0.26);
+  --shadow-float: 0 40px 90px -30px rgb(0 37 61 / 0.35);
+
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-bounce-slow: bounce-slow 3s infinite ease-in-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Eases content in as it scrolls into view. Needs no JavaScript. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(2rem); }
+}
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+  }
+}
+
+/* The navy stage behind heroes and highlight panels. */
+@utility bg-stage {
+  background-color: var(--color-primary-900);
+  background-image: radial-gradient(46rem 26rem at 85% 120%, var(--color-primary-500), transparent 70%), radial-gradient(40rem 26rem at 0% 0%, var(--color-primary-800), transparent 70%);
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@utility marquee {
+  animation: marquee 32s linear infinite;
+  &:hover { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 
 @theme inline {
@@ -10,17 +126,136 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-bricolage);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: oklch(1 0 0);
+  --foreground: #0c1f2e;
+  --card: oklch(1 0 0);
+  --card-foreground: #0c1f2e;
+  --popover: oklch(1 0 0);
+  --popover-foreground: #0c1f2e;
+  --primary: #004d80;
+  --primary-foreground: #ffffff;
+  --secondary: #56c1ff;
+  --secondary-foreground: #004d80;
+  --muted: #f2f6f9;
+  --muted-foreground: #506578;
+  --accent: #f2c94c;
+  --accent-foreground: #004d80;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dfe8ef;
+  --input: #d3dfe8;
+  --ring: #0072b8;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #004d80;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f4fb;
+  --sidebar-accent-foreground: #004d80;
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: #0072b8;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 6rem;
+  }
+  ::selection {
+    background: var(--color-matchy-yellow-200);
+    color: var(--color-primary-900);
+  }
+  summary::-webkit-details-marker { display: none; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Devanagari needs its own font, no letter squeezing and taller lines for its marks. */
+html.nepali {
+  --font-geist-sans: var(--font-mukta);
+  --font-bricolage: var(--font-mukta);
 }
+html.nepali :is(h1, h2, h3, p, dd, dt, span, a, button, label, li, legend) { letter-spacing: 0; }
+html.nepali :is(h1, h2) { line-height: 1.3; }
