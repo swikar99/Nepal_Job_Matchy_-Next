@@ -21,14 +21,14 @@ export default function AboutPage() {
         </div>
       </PageHero>
       <Section>
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeading title={tr("More than a job board: a human connection")} className="mb-0" />
           <div className="space-y-4 text-lg text-muted-foreground">
             <p>{tr("JOB MATCHY Nepal connects people and opportunities beyond resumes. Job seekers and employers get to know each other through introduction videos, real-time chat and personality-focused matching.")}</p>
             <p>{tr("With verified profiles and flexible work, from full-time roles to one-day gigs, hiring becomes faster, safer and more human.")}</p>
           </div>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="bg-stage rounded-3xl p-8 text-white sm:p-10">
             <h3 className="font-heading text-2xl font-bold">{tr("Our mission")}</h3>
             <p className="mt-3 text-primary-100">{tr("Connecting employers with the right talent and helping job seekers find meaningful work, driving growth in local businesses and communities.")}</p>
@@ -40,7 +40,7 @@ export default function AboutPage() {
         </div>
       </Section>
       <Section className="bg-primary-50">
-        <figure className="grid items-center gap-10 md:grid-cols-[18rem_1fr]">
+        <figure className="grid grid-cols-1 items-center gap-10 md:grid-cols-[18rem_minmax(0,1fr)]">
           <Image src="/images/nanami-wakayama.webp" alt={tr("Nanami Wakayama")} width={600} height={452} className="aspect-square w-full max-w-72 rounded-3xl object-cover" />
           <div>
             <blockquote className="space-y-4">
@@ -84,7 +84,7 @@ export default function AboutPage() {
       </Section>
       <Section className="bg-muted/60">
         <SectionHeading title={tr("Who operates JOB MATCHY Nepal")} lead={tr("Career Bridge Nepal Pvt. Ltd. runs the Nepal service in cooperation with the Japanese side.")} className="mb-8" />
-        <dl className="grid gap-6 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="border-t-2 border-primary pt-4"><dt className="text-muted-foreground">{tr("Nepal operations")}</dt><dd className="mt-1 font-heading text-xl font-semibold">{tr("Career Bridge Nepal Pvt. Ltd.")}</dd></div>
           <div className="border-t-2 border-primary pt-4"><dt className="text-muted-foreground">{tr("Technology partner, Japan")}</dt><dd className="mt-1 font-heading text-xl font-semibold">{tr("OUR WORKS CO., LTD. (JOB MATCHY Japan)")}</dd></div>
         </dl>

@@ -55,7 +55,7 @@ export function HowItWorks() {
     <section className="py-14 sm:py-20">
       <Container>
         <Heading title={tr("From hello to hired in three steps")} />
-        <ol className="mt-12 grid gap-5 lg:grid-cols-3">
+        <ol className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {STEPS.map(({ title, description }, i) => (
             <li key={title} className="reveal group">
               <div aria-hidden className="relative h-96 overflow-hidden rounded-3xl shadow-soft"><StepVisual index={i} /></div>
@@ -69,7 +69,7 @@ export function HowItWorks() {
   );
 }
 
-const tile = "reveal relative flex flex-col overflow-hidden rounded-3xl p-7 sm:p-8";
+const tile = "reveal relative flex flex-col overflow-hidden rounded-3xl p-6 sm:p-8";
 const tileTitle = "font-heading text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl";
 
 function PhotoTile({ src, icon: Icon, title, text, wide, position, children }: {
@@ -103,11 +103,11 @@ export function Features() {
     <section className="py-14 sm:py-20">
       <Container>
         <Heading title={tr("Built around people, not paperwork")} lead={tr("Everything you need to get to know each other before day one.")} />
-        <div className="mt-12 grid auto-rows-[minmax(17rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 auto-rows-[minmax(17rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className={cn(tile, "bg-matchy-sky-100 sm:col-span-2 lg:row-span-2")}>
             <h3 className={tileTitle}>{tr("Your job search, in your pocket")}</h3>
             <p className="mt-3 max-w-sm text-lg text-foreground/75">{tr("Browse, swipe and chat from your phone.")}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="xl"><a href={SITE.playStore} target="_blank" rel="noopener noreferrer">{tr("Google Play")}</a></Button>
               <Button asChild size="xl" variant="outline"><a href={SITE.appStore} target="_blank" rel="noopener noreferrer">{tr("App Store")}</a></Button>
             </div>
@@ -136,10 +136,10 @@ export function Employers() {
     <section className="p-2 sm:p-3">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-primary-900 py-16 text-white sm:py-24 lg:rounded-[2.5rem]">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50rem_34rem_at_0%_100%,var(--color-primary-700),transparent_70%)]" />
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <Container inset className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Heading title={tr("Hiring? Meet people, not piles of CVs")} lead={tr("Post a job, see the best matches first and start a conversation.")} />
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="xl" variant="accent"><Link href="/employer-register">{tr("Post a job free")}</Link></Button>
               <Button asChild size="xl" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"><Link href="/pricing">{tr("See pricing")}</Link></Button>
             </div>
@@ -147,8 +147,8 @@ export function Employers() {
           <ul>
             {SERVICES.map(({ slug, name, summary }) => (
               <li key={slug} className="border-t border-white/15 last:border-b">
-                <Link href={`/services/${slug}`} className="group flex items-start gap-6 py-7 outline-none focus-visible:ring-3 focus-visible:ring-white/50">
-                  <span className="flex-1">
+                <Link href={`/services/${slug}`} className="group flex items-start gap-4 py-6 sm:gap-6 sm:py-7 outline-none focus-visible:ring-3 focus-visible:ring-white/50">
+                  <span className="min-w-0 flex-1">
                     <span className="font-heading text-2xl font-bold transition-colors group-hover:text-accent sm:text-3xl">{tr(name)}</span>
                     <span className="mt-2 block text-lg text-primary-100">{tr(summary)}</span>
                   </span>
@@ -168,11 +168,11 @@ export function Closing() {
   return (
     <section className="p-2 pb-2 sm:p-3 sm:pb-3">
       <div className="overflow-hidden rounded-[2rem] bg-accent text-accent-foreground lg:rounded-[2.5rem]">
-        <Container className="grid items-end gap-6 pt-14 md:grid-cols-[1.4fr_1fr] md:pt-20">
+        <Container inset className="grid grid-cols-1 items-end gap-6 pt-14 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:pt-20">
           <div className="pb-4 md:pb-20">
-            <h2 className="font-heading text-5xl leading-[0.98] font-bold tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl">{tr("Your next match is waiting")}</h2>
+            <h2 className="font-heading text-4xl leading-[0.98] min-[24rem]:text-5xl font-bold tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl">{tr("Your next match is waiting")}</h2>
             <p className="mt-5 max-w-md text-lg sm:text-xl">{tr("Make a profile in minutes. No CV needed.")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="xl"><Link href="/jobseeker-register">{tr("Create your profile")}</Link></Button>
               <Button asChild size="xl" variant="outline" className="border-primary/30 bg-transparent hover:bg-white/30"><Link href="/jobs">{tr("Browse jobs")}</Link></Button>
             </div>

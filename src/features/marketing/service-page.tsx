@@ -23,7 +23,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </Section>
       )}
       <Section>
-        <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 lg:gap-16">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-primary-50">
             <Image src={service.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>

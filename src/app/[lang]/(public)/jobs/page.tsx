@@ -35,7 +35,7 @@ export default function JobsPage({ searchParams }: PageProps<"/[lang]/jobs">) {
           <ul className="flex flex-wrap gap-2">
             {Object.entries(JOB_LOCATIONS).map(([slug, { name }]) => (
               <li key={slug}>
-                <Link href={`/jobs/${slug}`} className="block rounded-full border border-white/20 bg-white/5 px-4 py-2 font-medium text-white transition-colors outline-none hover:bg-white hover:text-primary focus-visible:ring-3 focus-visible:ring-white/60">
+                <Link href={`/jobs/${slug}`} className="block rounded-full border border-white/20 bg-white/5 px-4 py-2.5 md:py-2 font-medium text-white transition-colors outline-none hover:bg-white hover:text-primary focus-visible:ring-3 focus-visible:ring-white/60">
                   {tr(name)}
                 </Link>
               </li>
@@ -43,7 +43,7 @@ export default function JobsPage({ searchParams }: PageProps<"/[lang]/jobs">) {
           </ul>
         </nav>
       </PageHero>
-      <Container className="py-10 sm:py-14">
+      <Container className="py-8 sm:py-14">
         <Suspense fallback={<JobGridSkeleton />}><Results searchParams={searchParams} /></Suspense>
       </Container>
     </>

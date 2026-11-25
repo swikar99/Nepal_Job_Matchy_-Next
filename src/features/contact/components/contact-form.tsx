@@ -41,7 +41,7 @@ export function ContactForm() {
     state.errors?.[name] && <p id={`${name}-error`} className="text-sm text-destructive">{tr(state.errors[name])}</p>;
 
   return (
-    <form action={action} noValidate className="grid content-start self-start gap-x-5 gap-y-6 rounded-3xl border bg-card p-6 shadow-lift sm:grid-cols-2 sm:p-10">
+    <form action={action} noValidate className="grid grid-cols-1 content-start self-start gap-x-5 gap-y-6 rounded-3xl border bg-card p-5 shadow-lift sm:grid-cols-2 sm:p-10">
       {FIELDS.map(({ name, label, type = "text", autoComplete, optional }) => (
         <div key={name} className="space-y-1.5">
           <Label htmlFor={name}>{tr(label)}</Label>
@@ -57,7 +57,7 @@ export function ContactForm() {
       </div>
       <div className="sm:col-span-2">
         {state.message && <p role="alert" className="mb-4 text-destructive">{tr(state.message)}</p>}
-        <Button type="submit" size="xl" className="h-13 px-8" disabled={pending}>{pending ? tr("Sending…") : tr("Send message")}</Button>
+        <Button type="submit" size="xl" className="w-full px-8 sm:h-13 sm:w-auto" disabled={pending}>{pending ? tr("Sending…") : tr("Send message")}</Button>
       </div>
     </form>
   );

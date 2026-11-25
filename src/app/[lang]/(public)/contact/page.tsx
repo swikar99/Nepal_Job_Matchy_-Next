@@ -11,7 +11,7 @@ export const generateMetadata = pageMetadata({
   description: "Contact JOB MATCHY Nepal for support, hiring help or partnerships.",
 });
 
-const link = "font-medium text-primary hover:underline";
+const link = "inline-flex min-h-11 items-center break-all font-medium text-primary hover:underline md:min-h-0";
 
 export default function ContactPage() {
   const tr = useT();
@@ -19,9 +19,9 @@ export default function ContactPage() {
     <>
       <PageHero title={tr("Talk to us")} lead={tr("Questions about finding a job, hiring or your account? Send a message and we'll help.")} />
       <Section>
-        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <ContactForm />
-          <aside className="self-start rounded-3xl bg-primary-50 p-7 sm:p-10">
+          <aside className="self-start rounded-3xl bg-primary-50 p-6 sm:p-10">
             <Image src="/images/mascot.webp" alt="" width={700} height={700} className="mb-7 w-32" />
             <dl className="space-y-5">
               <div><dt className="text-sm text-muted-foreground">{tr("Email")}</dt><dd><a href={`mailto:${SITE.email}`} className={link}>{SITE.email}</a></dd></div>

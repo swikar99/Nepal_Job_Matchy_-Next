@@ -30,12 +30,12 @@ export default function PricingPage() {
     <>
       <PageHero title={tr("Start free, pay when you need more")} lead={tr("Choose a plan by how long you want your job live and which hiring tools you need.")} />
       <Section>
-        <Suspense fallback={<div role="status" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"><span className="sr-only">{tr("Loading plans")}</span>{[1, 2, 3].map((n) => <Skeleton key={n} className="h-96 rounded-3xl" />)}</div>}>
+        <Suspense fallback={<div role="status" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"><span className="sr-only">{tr("Loading plans")}</span>{[1, 2, 3].map((n) => <Skeleton key={n} className="h-96 rounded-3xl" />)}</div>}>
           <Plans />
         </Suspense>
       </Section>
       <Section className="bg-primary-50">
-        <div className="grid items-center gap-10 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2">
           <div>
             <SectionHeading title={tr("Or pay only when you hire")} lead={tr("With the success fee model there's no package to buy up front. No successful hire, no fee.")} className="mb-7" />
             <Button asChild size="xl"><Link href="/contact">{tr("Ask about success fees")}</Link></Button>

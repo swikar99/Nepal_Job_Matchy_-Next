@@ -14,9 +14,9 @@ export function JobSearchForm() {
         name="q"
         type="search"
         placeholder={tr("Job title, company or place")}
-        className="min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
+        className="h-11 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
       />
-      <Button type="submit" variant="accent" className="h-11 rounded-full px-5 text-base">
+      <Button type="submit" variant="accent" className="h-11 min-w-11 rounded-full px-3.5 sm:px-5 text-base">
         <SearchIcon aria-hidden />
         <span className="max-sm:sr-only">{tr("Search")}</span>
       </Button>

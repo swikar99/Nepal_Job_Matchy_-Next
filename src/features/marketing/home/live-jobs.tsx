@@ -48,7 +48,7 @@ export async function LatestJobs() {
         </div>
         <div className="mt-10">
           {jobs ? (
-            <ul className="grid auto-rows-[19rem] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid grid-cols-1 auto-rows-[19rem] gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {jobs.slice(0, MOSAIC.length).map((job, i) => (
                 <li key={job.slug} className={cn("reveal", MOSAIC[i])}>
                   <JobPhotoCard
@@ -73,7 +73,7 @@ export function LatestJobsSkeleton() {
   const tr = useT();
   return (
     <Container className="py-20">
-      <div role="status" className="grid auto-rows-[19rem] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div role="status" className="grid grid-cols-1 auto-rows-[19rem] gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <span className="sr-only">{tr("Loading jobs")}</span>
         {MOSAIC.map((span, i) => <Skeleton key={i} className={cn("rounded-3xl", span)} />)}
       </div>
@@ -102,9 +102,9 @@ export async function Places() {
         <ul className="mt-10 border-t">
           {places.map(({ slug, name, count }) => (
             <li key={slug} className="border-b">
-              <Link href={`/jobs/${slug}`} className="group flex items-center gap-6 py-6 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:py-8">
-                <span className="font-heading text-4xl font-bold tracking-tight text-foreground transition-[color,translate] duration-300 group-hover:translate-x-3 group-hover:text-primary motion-reduce:transition-none sm:text-6xl">{tr(name)}</span>
-                <span className="ml-auto text-base whitespace-nowrap text-muted-foreground sm:text-lg">{tr("{0} open {1}", count, count === 1 ? "job" : "jobs")}</span>
+              <Link href={`/jobs/${slug}`} className="group flex items-center gap-3 py-5 sm:gap-6 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:py-8">
+                <span className="min-w-0 font-heading text-3xl font-bold tracking-tight text-foreground transition-[color,translate] duration-300 group-hover:translate-x-3 group-hover:text-primary motion-reduce:transition-none sm:text-5xl lg:text-6xl">{tr(name)}</span>
+                <span className="ml-auto shrink-0 text-base whitespace-nowrap text-muted-foreground sm:text-lg">{tr("{0} open {1}", count, count === 1 ? "job" : "jobs")}</span>
                 <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-full border transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground max-sm:hidden">
                   <ArrowUpRightIcon className="size-5" />
                 </span>

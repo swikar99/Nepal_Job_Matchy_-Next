@@ -59,7 +59,7 @@ export function JobsBrowser<T extends Job>({ jobs, filters, base, now, card }: {
   const shared = { base, filters, groups, active: chips.length, total: matches.length };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[17rem_1fr] xl:grid-cols-[19rem_1fr]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)]">
       <FilterSidebar {...shared} />
       <div className="min-w-0 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -71,22 +71,22 @@ export function JobsBrowser<T extends Job>({ jobs, filters, base, now, card }: {
             {chips.map(({ label, change }) => (
               <li key={label}>
                 <Link href={filtersHref(base, filters, change)} scroll={false} aria-label={tr("Remove filter {0}", label)}
-                  className="flex items-center gap-1.5 rounded-full bg-primary-100 py-1.5 pr-2.5 pl-3.5 text-sm font-semibold text-primary transition-colors outline-none hover:bg-primary-200 focus-visible:ring-3 focus-visible:ring-ring/50">
-                  {tr(label)} <XIcon aria-hidden className="size-3.5" />
+                  className="flex max-w-full items-center gap-1.5 rounded-full bg-primary-100 py-1.5 max-md:min-h-11 pr-2.5 pl-3.5 text-sm font-semibold text-primary transition-colors outline-none hover:bg-primary-200 focus-visible:ring-3 focus-visible:ring-ring/50">
+                  {tr(label)} <XIcon aria-hidden className="size-3.5 shrink-0" />
                 </Link>
               </li>
             ))}
           </ul>
         )}
         {matches.length > 0 ? (
-          <ul className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-3">
             {matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((job, i) => <li key={job.slug}>{card(job, i < FIRST_ROW)}</li>)}
           </ul>
         ) : (
           <JobsMessage title={tr("No jobs match those filters")} text={tr("Remove a filter or two, or clear them all.")} action={{ label: "Clear all filters", href: base }} />
         )}
         {pages > 1 && (
-          <nav aria-label={tr("Pages")} className="flex items-center justify-center gap-4 pt-4">
+          <nav aria-label={tr("Pages")} className="flex items-center justify-center gap-2 pt-4 sm:gap-4">
             {page > 1 && <Button asChild variant="outline" size="xl"><Link href={filtersHref(base, filters, { page: page - 1 })}>{tr("Previous")}</Link></Button>}
             <span className="text-sm text-muted-foreground">{tr("Page {0} of {1}", page, pages)}</span>
             {page < pages && <Button asChild variant="outline" size="xl"><Link href={filtersHref(base, filters, { page: page + 1 })}>{tr("Next")}</Link></Button>}

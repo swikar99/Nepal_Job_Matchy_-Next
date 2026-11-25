@@ -33,7 +33,7 @@ function Group({ group, filters, prefix }: { group: FilterGroup; filters: JobFil
         {shown.map((choice) => <Option key={choice.value} prefix={prefix} group={group} choice={choice} on={chosen.includes(choice.value)} />)}
       </ul>
       {group.choices.length > SHORT && (
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-2 rounded text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-2 rounded text-sm font-medium max-lg:min-h-11 text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
           {open ? tr("Show fewer") : tr("Show all {0}", group.choices.length)}
         </button>
       )}
@@ -46,9 +46,9 @@ function Option({ group, choice, on, prefix }: { group: FilterGroup; choice: Cho
   const id = `${prefix}-${group.name}-${choice.value || "any"}`.replace(/[^\w-]/g, "_");
   return (
     <li>
-      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-1.5 text-[0.95rem] transition-colors hover:bg-primary-50">
+      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-2.5 max-lg:min-h-11 text-[0.95rem] lg:py-1.5 transition-colors hover:bg-primary-50">
         <input id={id} type={group.multiple ? "checkbox" : "radio"} name={group.name} value={choice.value} defaultChecked={on} className={cn("mt-0.5 grid size-5 shrink-0 cursor-pointer appearance-none place-content-center border-[1.5px] border-primary-900/25 bg-white outline-none transition-colors checked:border-primary checked:bg-primary focus-visible:ring-3 focus-visible:ring-ring/50 before:scale-0 before:bg-white before:transition-transform checked:before:scale-100", group.multiple ? "rounded-md before:h-2.5 before:w-2.5 before:[clip-path:polygon(14%_44%,0_65%,50%_100%,100%_16%,80%_0,43%_62%)]" : "rounded-full before:size-2 before:rounded-full")} />
-        <span className={cn("flex-1 leading-snug", on && "font-semibold text-primary")}>{tr(choice.label)}</span>
+        <span className={cn("min-w-0 flex-1 leading-snug", on && "font-semibold text-primary")}>{tr(choice.label)}</span>
         {choice.count >= 0 && <span className={cn("min-w-7 rounded-full px-2 text-center text-sm leading-6 tabular-nums", on ? "bg-primary text-white" : choice.count === 0 ? "text-muted-foreground" : "bg-primary-50 text-primary")}>{choice.count}</span>}
       </label>
     </li>
@@ -90,7 +90,7 @@ function Fields({ base, filters, groups, active, prefix }: Props & { prefix: str
           type="search"
           defaultValue={filters.q}
           placeholder={tr("Job, company or skill")}
-          className="h-12 w-full rounded-xl border border-input bg-background pr-3 pl-10 shadow-xs outline-none hover:border-primary-300 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-12 w-full rounded-xl border border-input bg-background pr-3 pl-10 shadow-xs outline-none text-base hover:border-primary-300 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
       </div>
       {groups.map((group) => <Group key={group.name} group={group} filters={filters} prefix={prefix} />)}
@@ -125,12 +125,12 @@ export function FilterPanel(props: Props) {
           <SlidersHorizontalIcon aria-hidden />{" "}{tr("Filters{0}", props.active > 0 && ` (${props.active})`)}
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[88%] overflow-y-auto sm:max-w-sm">
+      <SheetContent side="left" className="w-[88%]! overflow-y-auto sm:max-w-sm">
         <SheetHeader>
           <SheetTitle className="text-xl font-bold">{tr("Filters")}</SheetTitle>
           <SheetDescription>{tr("{0} {1} found", props.total, props.total === 1 ? "job" : "jobs")}</SheetDescription>
         </SheetHeader>
-        <div className="px-4 pb-6">
+        <div className="px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           <Fields {...props} prefix="panel" />
           <Button type="button" variant="accent" onClick={() => setOpen(false)} className="mt-3 h-11 w-full rounded-xl">{tr("Show {0} {1}", props.total, props.total === 1 ? "job" : "jobs")}</Button>
         </div>

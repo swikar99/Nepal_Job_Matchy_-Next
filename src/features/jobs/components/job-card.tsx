@@ -64,7 +64,7 @@ export function JobCard({ job, href = `/jobs/${job.slug}`, action, footer, eager
 
 export function JobGrid({ jobs }: { jobs: Job[] }) {
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
       {jobs.map((job, i) => (
         <li key={job.slug}><JobCard job={job} eager={i < FIRST_ROW} /></li>
       ))}

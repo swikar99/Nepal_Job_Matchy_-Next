@@ -41,9 +41,9 @@ export function Hero() {
   const tr = useT();
   return (
     <section className="p-2 sm:p-3">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-primary-900 px-5 pt-16 pb-16 text-center text-white sm:pt-20 lg:rounded-[2.5rem]">
+      <div className="relative isolate overflow-hidden rounded-[2rem] bg-primary-900 px-4 pt-12 pb-12 text-center text-white sm:px-6 sm:pt-20 sm:pb-16 lg:rounded-[2.5rem]">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_34rem_at_50%_105%,var(--color-primary-500),transparent_70%),radial-gradient(44rem_30rem_at_0%_0%,var(--color-primary-800),transparent_70%),radial-gradient(44rem_30rem_at_100%_0%,var(--color-primary-700),transparent_70%)]" />
-        <h1 className="mx-auto max-w-5xl font-heading text-5xl leading-[0.98] font-bold tracking-[-0.03em] text-balance sm:text-7xl xl:text-[5.5rem]">
+        <h1 className="mx-auto max-w-5xl font-heading text-[length:clamp(2.5rem,13vw,3rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance sm:text-7xl xl:text-[5.5rem]">
           {tr("Swipe right on your")}{" "}<span className="text-accent">{tr("next job")}</span>
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-primary-100 sm:text-xl">
@@ -52,11 +52,11 @@ export function Hero() {
         <div className="mx-auto mt-8 max-w-lg"><JobSearchForm /></div>
         <p className="mt-5 text-primary-100">
           {tr("Hiring?")}{" "}
-          <Link href="/employer-register" className="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+          <Link href="/employer-register" className="-my-3 inline-block py-3 font-semibold text-white underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
             {tr("Post your first job free")}
           </Link>
         </p>
-        <div className="mt-14">
+        <div className="mt-10 sm:mt-14">
           <Suspense fallback={<div className="mx-auto aspect-[3/4] w-66 rounded-[1.75rem] bg-white/5 sm:w-76" />}>
             <Deck />
           </Suspense>

@@ -11,7 +11,7 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: st
   return (
     <>
       <PageHero title={tr(title)} />
-      <Container className="grid gap-12 py-14 lg:grid-cols-[16rem_1fr]">
+      <Container className="grid grid-cols-1 gap-12 py-14 lg:grid-cols-[16rem_minmax(0,1fr)]">
         <nav aria-label={tr("On this page")} className="hidden text-sm lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto">
           <ol lang="en" className="space-y-2">
             {sections.map((s, i) => (
