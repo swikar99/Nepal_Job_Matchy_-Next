@@ -31,7 +31,7 @@ async function Settings() {
         <Card className="border-destructive/30">
           <h2 className="font-heading text-2xl font-bold">{tr("Delete account")}</h2>
           <p className="mt-1 text-muted-foreground">{tr("This removes your profile and applications. It can't be undone.")}</p>
-          <details><summary className="mt-4 cursor-pointer font-semibold text-destructive">{tr("I want to delete my account")}</summary><DeleteForm /></details>
+          <details><summary className="mt-3 flex min-h-11 cursor-pointer items-center font-semibold text-destructive">{tr("I want to delete my account")}</summary><DeleteForm /></details>
         </Card>
       </div>
     </>

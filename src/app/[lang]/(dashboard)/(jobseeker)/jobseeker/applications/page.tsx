@@ -28,10 +28,10 @@ async function Applications({ searchParams }: PageProps<"/[lang]/jobseeker/appli
         <Empty title={tr("No applications yet")} text={tr("When you apply for a job, you can follow it here.")} action={{ label: "Find jobs", href: "/jobseeker/jobs" }} />
       ) : (
         <>
-          <nav aria-label={tr("Application status")} className="mb-6 flex flex-wrap gap-2">
+          <nav aria-label={tr("Application status")} className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {tabs.map(({ value, label, count }) => (
               <Link key={value} href={value ? `/jobseeker/applications?status=${encodeURIComponent(value)}` : "/jobseeker/applications"} aria-current={value === chosen ? "page" : undefined}
-                className={cn("rounded-full border px-4 py-2 font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50", value === chosen ? "border-primary bg-primary text-white" : "bg-card hover:bg-primary-50")}>
+                className={cn("shrink-0 rounded-full border px-4 py-2.5 font-semibold md:py-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50", value === chosen ? "border-primary bg-primary text-white" : "bg-card hover:bg-primary-50")}>
                 {tr(label)} <span className="tabular-nums opacity-70">{count}</span>
               </Link>
             ))}
@@ -41,7 +41,7 @@ async function Applications({ searchParams }: PageProps<"/[lang]/jobseeker/appli
             {shown.map((a, i) => (
               <li key={a.id} className="relative flex flex-wrap items-center gap-4 rounded-3xl border bg-card p-4 shadow-soft transition-shadow duration-300 hover:shadow-lift has-focus-visible:ring-3 has-focus-visible:ring-ring/50 sm:gap-6">
                 <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-primary-50 sm:h-24 sm:w-36"><JobImage job={a} eager={i < 6} sizes="144px" /></div>
-                <div className="min-w-0 flex-1 basis-40">
+                <div className="min-w-0 flex-1 basis-36">
                   <h2 className="font-heading text-lg leading-snug font-semibold">
                     {a.slug ? <Link href={`/jobseeker/jobs/${a.slug}`} className="outline-none after:absolute after:inset-0 hover:text-primary">{a.title}</Link> : a.title}
                   </h2>

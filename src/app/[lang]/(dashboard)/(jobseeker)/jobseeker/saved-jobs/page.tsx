@@ -17,7 +17,7 @@ async function SavedJobs() {
       {!jobs ? <Unavailable what={tr("Saved jobs")} /> : jobs.length === 0 ? (
         <Empty title={tr("Nothing saved yet")} text={tr("Tap the bookmark on any job to keep it here.")} action={{ label: "Find jobs", href: "/jobseeker/jobs" }} />
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{jobs.map((job, i) => <li key={job.slug}><MyJobCard job={job} eager={i < FIRST_ROW} /></li>)}</ul>
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">{jobs.map((job, i) => <li key={job.slug}><MyJobCard job={job} eager={i < FIRST_ROW} /></li>)}</ul>
       )}
     </>
   );

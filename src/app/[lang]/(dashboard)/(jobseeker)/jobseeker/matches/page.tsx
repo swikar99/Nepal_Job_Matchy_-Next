@@ -19,7 +19,7 @@ async function Matches() {
       ) : result.matches.length === 0 ? (
         <Empty title={tr("No matches yet")} text={tr("We'll show jobs here as soon as they fit your profile.")} action={{ label: "Browse all jobs", href: "/jobseeker/jobs" }} />
       ) : (
-        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {result.matches.map(({ job, score, parts }, i) => (
             <li key={job.slug}>
               <MyJobCard

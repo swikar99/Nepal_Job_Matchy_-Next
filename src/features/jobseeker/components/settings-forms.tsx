@@ -17,8 +17,8 @@ function PreferenceRow({ preference }: { preference: Preference }) {
   const [saved, setSaved] = useOptimistic(preference.on);
   const [, start] = useTransition();
   return (
-    <li className="flex items-center justify-between gap-6 py-4">
-      <label htmlFor={`pref-${preference.key}`} className="font-medium">{tr(preference.label)}</label>
+    <li className="flex items-center justify-between gap-6 py-3">
+      <label htmlFor={`pref-${preference.key}`} className="min-w-0 flex-1 cursor-pointer py-1 font-medium">{tr(preference.label)}</label>
       <Switch id={`pref-${preference.key}`} checked={saved} onCheckedChange={(on) => start(async () => {
         setSaved(on);
         const result = await savePreference(preference.key, on).catch(() => ({ ok: false }));
@@ -50,14 +50,14 @@ export function PasswordForm() {
   ];
   return (
     <form action={action} noValidate className="space-y-5">
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
       {fields.map(({ id, label, auto }) => (
         <FormField key={id} id={id} label={tr(label)} error={errors[id]}>{(a11y) => <PasswordInput {...a11y} name={id} autoComplete={auto} />}</FormField>
       ))}
       </div>
       <Alert text={alertOf(state)} />
       {state?.ok && <p role="status" className="rounded-lg bg-emerald-100 px-4 py-3 text-emerald-900">{tr("Your password has been changed.")}</p>}
-      <Button type="submit" size="xl" disabled={pending} className="rounded-xl">{pending ? tr("Saving…") : tr("Change password")}</Button>
+      <Button type="submit" size="xl" disabled={pending} className="w-full rounded-xl sm:w-auto">{pending ? tr("Saving…") : tr("Change password")}</Button>
     </form>
   );
 }
@@ -71,7 +71,7 @@ export function DeleteForm() {
       <FormField id="password" label={tr("Your password")} error={errors.password}>{(a11y) => <PasswordInput {...a11y} name="password" autoComplete="current-password" />}</FormField>
       <FormField id="confirm" label={tr("Type DELETE to confirm")} error={errors.confirm}>{(a11y) => <Input {...a11y} name="confirm" autoComplete="off" className={control} />}</FormField>
       <Alert text={alertOf(state)} />
-      <Button type="submit" size="xl" variant="destructive" disabled={pending} className="rounded-xl">{pending ? tr("Deleting…") : tr("Delete my account")}</Button>
+      <Button type="submit" size="xl" variant="destructive" disabled={pending} className="w-full rounded-xl sm:w-auto">{pending ? tr("Deleting…") : tr("Delete my account")}</Button>
     </form>
   );
 }

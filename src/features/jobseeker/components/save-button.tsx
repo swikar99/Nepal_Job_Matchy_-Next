@@ -24,7 +24,7 @@ export function SaveButton({ slug, title, saved, label }: { slug: string; title:
       })}
       className={cn(
         "flex items-center justify-center gap-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-        label ? "h-12 w-full rounded-xl border font-semibold hover:bg-primary-50" : "size-10 rounded-full bg-white text-primary shadow-md hover:bg-primary-50",
+        label ? "h-12 w-full rounded-xl border font-semibold hover:bg-primary-50" : "size-11 rounded-full bg-white text-primary shadow-md hover:bg-primary-50",
       )}
     >
       <BookmarkIcon aria-hidden className={cn("size-5", shown && "fill-current")} />

@@ -10,7 +10,7 @@ export function CopyLink({ link }: { link: string }) {
   const tr = useT();
   const [copied, setCopied] = useState(false);
   return (
-    <Button size="xl" className="h-13 rounded-xl" onClick={async () => {
+    <Button size="xl" className="rounded-xl sm:h-13" onClick={async () => {
       try {
         await navigator.clipboard.writeText(link);
         setCopied(true);

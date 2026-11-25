@@ -19,7 +19,7 @@ const edit = (step: string) => `/jobseeker/profile/edit?step=${step}`;
 const Tags = ({ label, items }: { label: string; items: string[] }) => {
   const tr = useT();
   return items.length > 0 && (
-    <div><h3 className="mb-2 text-sm text-muted-foreground">{tr(label)}</h3><ul className="flex flex-wrap gap-2">{items.map((i) => <li key={i} className="rounded-full bg-primary-50 px-3.5 py-1.5 font-medium text-primary">{tr(i)}</li>)}</ul></div>
+    <div><h3 className="mb-2 text-sm text-muted-foreground">{tr(label)}</h3><ul className="flex flex-wrap gap-2">{items.map((i) => <li key={i} className="max-w-full rounded-full bg-primary-50 px-3.5 py-1.5 font-medium text-primary">{tr(i)}</li>)}</ul></div>
   );
 };
 
@@ -56,7 +56,7 @@ async function Profile() {
           <div className="space-y-6">
             {videos.videos.length > 0 && <VideoList videos={videos.videos} />}
             {videos.videos.length < videos.max ? (
-              <details open={videos.videos.length === 0} className="rounded-2xl border p-5"><summary className="cursor-pointer font-semibold">{tr("Upload a video")}</summary><div className="mt-4"><VideoUpload /></div></details>
+              <details open={videos.videos.length === 0} className="rounded-2xl border p-3 sm:p-5"><summary className="flex min-h-11 cursor-pointer items-center font-semibold">{tr("Upload a video")}</summary><div className="mt-4"><VideoUpload /></div></details>
             ) : <p className="text-muted-foreground">{tr("You have {0} videos, the most allowed. Remove one to add another.", videos.max)}</p>}
           </div>
         )}

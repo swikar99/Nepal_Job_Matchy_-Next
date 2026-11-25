@@ -21,7 +21,7 @@ async function MyJob({ params }: Props) {
   if (job === "missing") return <Empty title={tr("This job isn't available")} text={tr("It may have closed or been removed.")} action={{ label: "See open jobs", href: "/jobseeker/jobs" }} />;
   if (!job) return <Unavailable what={tr("Job details")} />;
   return (
-    <div className="rounded-[2rem] border bg-card p-5 shadow-soft sm:p-8">
+    <div className="rounded-[2rem] border bg-card p-4 shadow-soft sm:p-8">
       <JobDetailView
         job={job}
         back="/jobseeker/jobs"

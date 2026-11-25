@@ -31,11 +31,11 @@ async function Overview() {
   ];
 
   return (
-    <div className="space-y-8">
-      <section className="bg-stage relative isolate grid items-end gap-8 overflow-hidden rounded-[2rem] p-7 text-white shadow-lift sm:p-10 xl:grid-cols-[1fr_20rem_auto]">
+    <div className="space-y-6 sm:space-y-8">
+      <section className="bg-stage relative isolate grid grid-cols-1 items-end gap-8 overflow-hidden rounded-[2rem] p-6 text-white shadow-lift sm:p-10 xl:grid-cols-[minmax(0,1fr)_20rem_auto]">
         <Rings className="-top-24 -right-32 -z-10 w-[34rem] text-white/[0.05]" />
         <div>
-          <h1 className="font-heading text-4xl leading-tight font-bold tracking-[-0.025em] sm:text-5xl">{first ? tr("Hello, {0}", first) : tr("Hello")}</h1>
+          <h1 className="font-heading text-3xl leading-tight font-bold tracking-[-0.025em] sm:text-4xl xl:text-5xl">{first ? tr("Hello, {0}", first) : tr("Hello")}</h1>
           <p className="mt-3 text-lg text-primary-100">
             {profile.strength < 100 ? tr("A fuller profile gets you better matches.") : tr("Your profile is complete and ready to match.")}
           </p>
@@ -52,10 +52,10 @@ async function Overview() {
       <section>
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">{matched.length > 0 ? tr("Best matches for you") : tr("New jobs")}</h2>
-          <Link href={matched.length > 0 ? "/jobseeker/matches" : "/jobseeker/jobs"} className="flex items-center gap-1.5 font-semibold text-primary hover:underline">{tr("See all")}{" "}<ArrowRightIcon aria-hidden className="size-4" /></Link>
+          <Link href={matched.length > 0 ? "/jobseeker/matches" : "/jobseeker/jobs"} className="flex min-h-11 shrink-0 items-center gap-1.5 font-semibold text-primary hover:underline">{tr("See all")}{" "}<ArrowRightIcon aria-hidden className="size-4" /></Link>
         </div>
         {suggested.length > 0 ? (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{suggested.map((job) => <li key={job.slug}><MyJobCard job={job} eager /></li>)}</ul>
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">{suggested.map((job) => <li key={job.slug}><MyJobCard job={job} eager /></li>)}</ul>
         ) : (
           <Empty title={tr("No jobs to show yet")} text={tr("New openings appear here as employers post them.")} />
         )}
@@ -65,7 +65,7 @@ async function Overview() {
         <Card>
           <div className="mb-3 flex items-center justify-between gap-4">
             <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">{tr("Recent applications")}</h2>
-            <Link href="/jobseeker/applications" className="font-semibold text-primary hover:underline">{tr("See all")}</Link>
+            <Link href="/jobseeker/applications" className="flex min-h-11 shrink-0 items-center font-semibold text-primary hover:underline">{tr("See all")}</Link>
           </div>
           <ul className="divide-y">
             {applications.slice(0, 4).map((a) => (

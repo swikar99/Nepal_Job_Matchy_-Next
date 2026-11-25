@@ -28,17 +28,17 @@ export function NoticeList({ notices }: { notices: Notice[] }) {
       </span>
     </>
   );
-  const row = "flex flex-1 gap-4 rounded-xl p-3 text-left outline-none hover:bg-primary-50 focus-visible:ring-3 focus-visible:ring-ring/50";
+  const row = "flex min-w-0 flex-1 gap-3 sm:gap-4 rounded-xl p-3 text-left outline-none hover:bg-primary-50 focus-visible:ring-3 focus-visible:ring-ring/50";
 
   return (
     <div>
       {unread > 0 && (
-        <div className="mb-4 flex items-center justify-between gap-4">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
           <p className="text-muted-foreground">{tr("{0} unread", unread)}</p>
           <Button variant="outline" size="lg" disabled={pending} onClick={() => run(readAllNotices)} className="h-11 rounded-xl px-4">{tr("Mark all as read")}</Button>
         </div>
       )}
-      <ul className="divide-y rounded-3xl border bg-card p-3 shadow-soft sm:p-4">
+      <ul className="divide-y rounded-3xl border bg-card p-2 shadow-soft sm:p-4">
         {notices.map((n) => (
           <li key={n.id} className="flex py-1">
             {n.href ? (

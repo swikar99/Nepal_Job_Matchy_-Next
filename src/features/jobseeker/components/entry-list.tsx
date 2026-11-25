@@ -22,7 +22,7 @@ export function RemoveButton({ kind, id, label }: { kind: "experience" | "educat
           if (!result.ok) toast.error(result.message ?? tr("That wasn't removed. Try again."));
         });
       }}
-      className="flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-destructive/10 hover:text-destructive focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+      className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-destructive/10 hover:text-destructive focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
     >
       <Trash2Icon className="size-[1.15rem]" />
     </button>
