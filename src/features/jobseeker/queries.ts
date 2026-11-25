@@ -166,12 +166,19 @@ export const loadApplications = cache(async (): Promise<Application[] | null> =>
 export async function loadNotifications(role: Role = "jobseeker"): Promise<Notice[] | null> {
   const list = await readAll("/api/notifications/", role);
   const employer = role === "employer";
+  const seen = new Map<string, number>();
+  const keyFor = (base: string) => {
+    const times = seen.get(base) ?? 0;
+    seen.set(base, times + 1);
+    return times ? `${base}#${times}` : base;
+  };
   return list && list.map((r) => {
     const data = asRow(r.data);
     const type = str(r.type ?? r.notification_type);
     const slug = str(r.job_slug) || str(data.job_slug) || str(asRow(r.job).slug);
     return {
       id: str(r.id),
+      key: keyFor(str(r.id) || [r.created_at, type, r.title, r.job].map(str).join("|")),
       title: str(r.title) || "Notification",
       message: str(r.message),
       read: (r.read ?? r.is_read) === true,

@@ -40,10 +40,11 @@ export function NoticeList({ notices }: { notices: Notice[] }) {
       )}
       <ul className="divide-y rounded-3xl border bg-card p-2 shadow-soft sm:p-4">
         {notices.map((n) => (
-          <li key={n.id} className="flex py-1">
+          <li key={n.key} className="flex py-1">
             {n.href ? (
-              <Link href={n.href} className={row} onClick={() => { if (!n.read) run(() => readNotice(n.id)); }}>{body(n)}</Link>
-            ) : n.read ? (
+              <Link href={n.href} className={row} onClick={() => { if (!n.read && n.id) run(() => readNotice(n.id)); }}>{body(n)}</Link>
+            ) : n.read || !n.id ? (
+              // Without an id the API can only mark everything as read.
               <div className={row}>{body(n)}</div>
             ) : (
               <button type="button" className={row} onClick={() => run(() => readNotice(n.id))}>{body(n)}</button>
