@@ -6,9 +6,10 @@
  *   npm run responsive:check                 (all pages)
  *   npm run responsive:check -- --only=/jobs (pages whose address contains /jobs)
  *   npm run responsive:check -- --lang=ne    (Nepali)
+ *   npm run responsive:check -- --widths=344,600 (other widths)
  *   add --no-shots to skip screenshots
  */
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, type BrowserContext, type Page } from "playwright";
 
 type Role = "public" | "seeker" | "employer";
@@ -21,11 +22,11 @@ const ROUTES: Route[] = [
   ...on("public", "/", "/jobs", "/jobs?q=manager", "/jobs?q=zzzznothing", "/jobs/{slug}", "/jobs/no-such-job-here", "/about", "/contact", "/faq", "/pricing", "/privacy", "/terms", "/unique-points", "/no-internet", "/track/click/1"),
   ...on("public", "/services", "/services/communication", "/services/hr-consulting", "/services/outsourcing", "/services/recruitment-tools", "/services/vacancy-announcement", "/services/video-resume"),
   ...on("public", "/login", "/jobseeker-login", "/employer-register", "/jobseeker-register", "/forgot-password", "/reset-password-otp", "/this-page-does-not-exist"),
-  ...on("seeker", "/jobseeker/overview", "/jobseeker/jobs", "/jobseeker/jobs/test-job-1", "/jobseeker/matches", "/jobseeker/applications", "/jobseeker/saved-jobs", "/jobseeker/chat", "/jobseeker/chat?room=1", "/jobseeker/notifications", "/jobseeker/profile", "/jobseeker/profile/edit", "/jobseeker/refer-and-earn", "/jobseeker/settings", "/jobseeker-register/profile", "/set-password"),
+  ...on("seeker", "/jobseeker/overview", "/jobseeker/jobs", "/jobseeker/jobs/test-job-1", "/jobseeker/matches", "/jobseeker/applications", "/jobseeker/saved-jobs", "/jobseeker/chat", "/jobseeker/chat?room=1", "/jobseeker/notifications", "/jobseeker/profile", "/jobseeker/profile/edit", "/jobseeker/refer-and-earn", "/jobseeker/settings", "/jobseeker-register/profile", "/set-password", "/pricing?signed-in=1"),
   ...on("employer", "/employer/overview", "/employer/jobs", "/employer/jobs/new", "/employer/job/test-job-1", "/employer/job/test-job-1/edit", "/employer/job/test-job-1/candidates", "/employer/candidates", "/employer/saved", "/employer/hires", "/employer/rejections", "/employer/chat", "/employer/chat?room=1", "/employer/notifications", "/employer/packages", "/employer/payment", "/employer/payment?plan={plan}&tier={tier}", "/employer/profile", "/employer/profile/edit", "/employer/referrals", "/employer/support", "/settings/billing", "/settings/company", "/settings/notifications", "/settings/profile", "/settings/security", "/employer-register/profile"),
 ];
 
-const VIEWPORTS: [number, number][] = [[320, 568], [360, 800], [390, 844], [414, 896], [768, 1024], [820, 1180], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]];
+const SIZES: [number, number][] = [[320, 568], [360, 800], [390, 844], [414, 896], [768, 1024], [820, 1180], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]];
 
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=").slice(1).join("=");
 const BASE = arg("base") ?? "http://localhost:3100";
@@ -34,6 +35,9 @@ const ONLY = arg("only")?.split(",");
 const SHOTS = !process.argv.includes("--no-shots");
 const OUT = arg("out") ?? (LANG === "en" ? "responsive-report" : `responsive-report/${LANG}`);
 const API = process.env.API_URL ?? "https://employer.jobmatchynepal.com";
+
+const wanted = arg("widths")?.split(",").map(Number);
+const VIEWPORTS: [number, number][] = wanted ? wanted.map((w) => [w, w < 768 ? 800 : 900]) : SIZES;
 
 type Finding = { kind: "overflow" | "outside" | "clipped" | "tap" | "zoom" | "overlap"; what: string };
 type Result = { route: Route; url: string; width: number; height: number; findings: Finding[]; error?: string };
@@ -61,7 +65,7 @@ function inspect(phone: boolean): Finding[] {
     }
     return null;
   };
-  const all = [...document.body.querySelectorAll("*")].filter((el) => !el.closest("svg svg, nextjs-portal, script, style") && shown(el));
+  const all = [...document.body.querySelectorAll("*")].filter((el) => !el.closest("svg svg, nextjs-portal, script, style, .sr-only:not(input)") && shown(el));
 
   if (document.documentElement.scrollWidth > vw) found.push({ kind: "overflow", what: `page is ${document.documentElement.scrollWidth}px wide` });
 
@@ -87,7 +91,7 @@ function inspect(phone: boolean): Finding[] {
   }
 
   // Controls drawn on top of one another.
-  const controls = all.filter((el) => el.matches("a[href], button, input, select, textarea, [role=button], [role=combobox]") && !el.closest("[aria-hidden=true]"));
+  const controls = all.filter((el) => el.matches("a[href], button, summary, input, select, textarea, [role=button], [role=combobox]") && !el.closest("[aria-hidden=true]"));
   const boxed = controls.filter((el) => !/inline$/.test(getComputedStyle(el).display) && getComputedStyle(el, "::after").position !== "absolute");
   for (let i = 0; i < boxed.length; i++) {
     for (let j = i + 1; j < boxed.length; j++) {
@@ -105,6 +109,8 @@ function inspect(phone: boolean): Finding[] {
   if (phone) {
     for (const el of controls) {
       if (el.matches("input[type=hidden], input[type=file], :disabled")) continue;
+      // Google draws its own button, which is 40px at most.
+      if (el.closest("[class*=nsm7Bb]")) continue;
       const s = getComputedStyle(el);
       // Links inside a sentence are exempt.
       if (el.tagName === "A" && s.display === "inline" && el.parentElement && (el.parentElement.textContent ?? "").trim().length > (el.textContent ?? "").trim().length + 3 && !el.parentElement.matches("ul, ol, nav")) continue;
@@ -168,7 +174,7 @@ async function check(context: BrowserContext, route: Route): Promise<Result[]> {
     let findings: Finding[] = [];
     try {
       await page.setViewportSize({ width, height });
-      if (i === 0 || width === 1024) {
+      if (i === 0 || width === 1024 || wanted) {
         await page.goto(BASE + url, { waitUntil: "load", timeout: 45_000 });
         await page.waitForTimeout(900);
         const at = new URL(page.url());
@@ -207,7 +213,6 @@ function report(results: Result[]) {
 }
 
 const picked = ROUTES.filter((r) => !ONLY || ONLY.some((o) => (o.startsWith("=") ? r.path === o.slice(1) : r.path.includes(o))));
-if (!ONLY && SHOTS) rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const contextFor = async (role: Role) => {
