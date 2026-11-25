@@ -73,7 +73,7 @@ export function EmployerSetup({ initial, industries, startAt, done, heading }: {
           <FileField id="logo" label={tr("Company logo")} hint={tr("Square, JPG or PNG")} kind="image" file={logo.file} saved={saved.hasLogo} error={logo.error ?? errors.logo} onChange={(file, error) => setLogo({ file, error })} />
           {!initial.full_name && <TextField id="full_name" label={tr("Company name")} autoComplete="organization" value={data.full_name} error={errors.full_name} onChange={(e) => set({ full_name: e.target.value })} />}
           <SelectField id="industry_type" label={tr("Industry")} placeholder={tr("Choose an industry")} options={industryOptions} value={data.industry_type} error={errors.industry_type} onChange={(e) => set({ industry_type: e.target.value })} />
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <SelectField id="organization_type" label={tr("Organization type")} placeholder={tr("Choose a type")} options={ORGANIZATION_TYPES} value={data.organization_type} error={errors.organization_type} onChange={(e) => set({ organization_type: e.target.value })} />
             <SelectField id="company_size" label={tr("Team size")} placeholder={tr("Choose a size")} options={TEAM_SIZES} value={data.company_size} error={errors.company_size} onChange={(e) => set({ company_size: e.target.value })} />
             <TextField id="founded_year" label={tr("Founded")} inputMode="numeric" maxLength={4} placeholder="2015" value={data.founded_year} error={errors.founded_year} onChange={(e) => set({ founded_year: e.target.value.replace(/\D/g, "") })} />
@@ -107,7 +107,7 @@ export function EmployerSetup({ initial, industries, startAt, done, heading }: {
       body: (errors) => (
         <>
           <TextField id="full_name" label={tr("Full name")} autoComplete="name" value={data.hr_name} error={errors.full_name} onChange={(e) => set({ hr_name: e.target.value })} />
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <TextField id="position" label={tr("Job title")} placeholder={tr("HR Manager")} autoComplete="organization-title" value={data.hr_position} error={errors.position} onChange={(e) => set({ hr_position: e.target.value })} />
             <TextField id="phone" label={tr("Phone number")} type="tel" autoComplete="tel" placeholder={tr("98XXXXXXXX")} value={data.hr_phone} error={errors.phone} onChange={(e) => set({ hr_phone: e.target.value.replace(/[^\d+]/g, "").slice(0, 14) })} />
           </div>

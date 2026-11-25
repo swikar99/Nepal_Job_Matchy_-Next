@@ -37,7 +37,7 @@ export function ResetForm({ startWithCode = false }: { startWithCode?: boolean }
       <div role="status">
         <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">{tr("Password changed")}</h1>
         <p className="mt-2 text-muted-foreground">{tr("Log in with your new password.")}</p>
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild size="xl"><Link href="/jobseeker-login">{tr("Job seeker log in")}</Link></Button>
           <Button asChild size="xl" variant="outline"><Link href="/login">{tr("Employer log in")}</Link></Button>
         </div>
@@ -100,7 +100,7 @@ export function ResetForm({ startWithCode = false }: { startWithCode?: boolean }
         {note && <p role="status" className="rounded-lg bg-emerald-100 px-4 py-3 text-sm text-emerald-900">{tr(note)}</p>}
         <SubmitButton pending={pending} label={tr("Change password")} pendingLabel={tr("Saving…")} />
       </form>
-      <button type="button" disabled={pending} onClick={() => send(() => setNote(tr("We've sent another code.")))} className="mt-5 rounded text-sm font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">{tr("Send another code")}</button>
+      <button type="button" disabled={pending} onClick={() => send(() => setNote(tr("We've sent another code.")))} className="mt-3 min-h-11 rounded text-sm font-semibold text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">{tr("Send another code")}</button>
     </div>
   );
 }

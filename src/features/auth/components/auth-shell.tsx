@@ -22,8 +22,8 @@ export function AuthShell({ role, children }: { role: Role; children: React.Reac
   const { title, lead } = PANEL[role];
   return (
     <main className="flex flex-1 flex-col bg-background lg:justify-center lg:bg-[radial-gradient(60rem_40rem_at_15%_0%,var(--color-primary-100),transparent_70%),radial-gradient(50rem_40rem_at_100%_100%,var(--color-matchy-sky-100),transparent_70%)] lg:py-12">
-      <Container className="max-lg:w-full max-sm:px-0">
-        <div className="grid bg-background lg:min-h-[43rem] lg:grid-cols-[1fr_1.2fr] lg:rounded-[2rem] lg:p-3 lg:shadow-[0_40px_90px_-30px_rgb(0_37_61/0.35)] lg:ring-1 lg:ring-primary-900/5">
+      <Container className="max-lg:w-full!">
+        <div className="grid grid-cols-1 bg-background lg:min-h-[43rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:rounded-[2rem] lg:p-3 lg:shadow-[0_40px_90px_-30px_rgb(0_37_61/0.35)] lg:ring-1 lg:ring-primary-900/5">
           <aside className="relative isolate hidden flex-col overflow-hidden rounded-[1.4rem] bg-primary-900 p-10 text-white lg:flex xl:p-12">
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(34rem_26rem_at_100%_100%,var(--color-primary-600),transparent_70%),radial-gradient(26rem_20rem_at_0%_0%,var(--color-primary-700),transparent_75%)]" />
             <Rings className="-right-44 -bottom-10 -z-10 w-[40rem] text-white/[0.04]" />
@@ -35,7 +35,7 @@ export function AuthShell({ role, children }: { role: Role; children: React.Reac
               </Suspense>
             </div>
           </aside>
-          <div className="flex flex-col px-5 py-10 lg:justify-center sm:px-10 sm:py-14">
+          <div className="flex flex-col px-4 py-8 sm:px-10 sm:py-14 lg:justify-center">
             <div className="mx-auto w-full max-w-md">{children}</div>
           </div>
         </div>

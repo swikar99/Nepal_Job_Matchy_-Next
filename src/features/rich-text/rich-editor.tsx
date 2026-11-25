@@ -111,7 +111,7 @@ export function RichEditor({ id, label, value, error, hint, onChange, placeholde
                     // Keep the selection in the text.
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => run(command)}
-                    className={cn("flex size-10 items-center justify-center rounded-xl outline-none transition-colors hover:bg-primary-100 focus-visible:ring-3 focus-visible:ring-ring/50", toggles && on.includes(command) && "bg-primary text-white hover:bg-primary-600")}
+                    className={cn("flex size-11 items-center justify-center rounded-xl outline-none transition-colors hover:bg-primary-100 focus-visible:ring-3 focus-visible:ring-ring/50", toggles && on.includes(command) && "bg-primary text-white hover:bg-primary-600")}
                   >
                     <Icon aria-hidden className="size-[1.15rem]" />
                   </button>
@@ -121,7 +121,7 @@ export function RichEditor({ id, label, value, error, hint, onChange, placeholde
           ))}
         </div>
         <div className="relative">
-          {empty && placeholder && <p aria-hidden className="pointer-events-none absolute top-4 left-5 text-muted-foreground right-5">{placeholder}</p>}
+          {empty && placeholder && <p aria-hidden className="pointer-events-none absolute top-4 left-4 text-muted-foreground right-4 sm:right-5 sm:left-5">{placeholder}</p>}
           <div
             ref={box}
             id={id}
@@ -153,7 +153,7 @@ export function RichEditor({ id, label, value, error, hint, onChange, placeholde
               changed();
             }}
             onDrop={(e) => e.preventDefault()}
-            className={cn("max-h-[32rem] overflow-y-auto px-5 py-4 outline-none", richStyles)}
+            className={cn("max-h-[32rem] overflow-y-auto px-4 py-4 outline-none sm:px-5", richStyles)}
             style={{ minHeight: `${rows * 1.7}rem` }}
             dangerouslySetInnerHTML={start}
           />

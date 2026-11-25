@@ -100,7 +100,7 @@ export function SetupFlow({ steps, strength, loginHref, done, startAt = 0, headi
         <Heading ref={headingRef} tabIndex={-1} className="mt-6 font-heading text-3xl font-bold tracking-tight outline-none sm:text-4xl">{tr(done.title)}</Heading>
         <p className="mt-2 text-lg text-muted-foreground">{tr(done.lead)}</p>
         <div className="mt-6 w-full"><Strength value={strength} /></div>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button asChild size="xl" className="h-13 rounded-xl px-7 font-semibold shadow-lg shadow-primary/25"><Link href={done.href}>{tr(done.action)}</Link></Button>
           {strength < 100 && (
             <Button type="button" variant="outline" size="xl" className="h-13 rounded-xl px-6" onClick={() => goTo(0)}>{tr("Add more")}</Button>
@@ -117,7 +117,7 @@ export function SetupFlow({ steps, strength, loginHref, done, startAt = 0, headi
       <div key={`title-${index}`} className={cn("mt-9", index > 0 && ENTER)}>
         {index > 0 && (
           <button type="button" disabled={pending} onClick={() => goTo(index - 1)}
-            className="mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50">
+            className="mb-3 inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50">
             <ArrowLeftIcon aria-hidden className="size-4" />{" "}{tr("Back")}
           </button>
         )}
@@ -148,7 +148,7 @@ export function SetupFlow({ steps, strength, loginHref, done, startAt = 0, headi
         <SubmitButton pending={pending} label={step.empty ? tr("Continue") : tr("Save and continue")} pendingLabel={tr("Saving…")} />
         {!step.empty && (
           <button type="button" disabled={pending} onClick={() => goTo(index + 1)}
-            className="self-center rounded text-sm font-medium text-muted-foreground outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
+            className="min-h-11 self-center rounded px-3 text-sm font-medium text-muted-foreground outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
             {tr("Skip for now")}
           </button>
         )}

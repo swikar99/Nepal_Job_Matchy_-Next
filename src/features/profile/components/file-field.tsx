@@ -77,7 +77,7 @@ export function FileField({ id, label, hint, kind, file, saved, error, onChange,
         </span>
         <span className="min-w-0">
           <span className="block font-semibold">{tr(label)}</span>
-          <span className="block truncate text-sm text-muted-foreground">{file ? file.name : saved ? tr("Added. Choose a file to replace it.") : hint}</span>
+          <span className="block text-sm break-words text-muted-foreground">{file ? file.name : saved ? tr("Added. Choose a file to replace it.") : hint}</span>
         </span>
         <input
           id={id}

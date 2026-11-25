@@ -54,7 +54,7 @@ export function LoginForm({ role }: { role: Role }) {
         <FormField id="password" label={tr("Password")} error={state.errors?.password}>
           {(a11y) => <PasswordInput {...a11y} name="password" autoComplete="current-password" required />}
         </FormField>
-        <Link href="/forgot-password" className="self-start rounded text-sm font-medium text-primary hover:underline">
+        <Link href="/forgot-password" className="-my-3 inline-flex min-h-11 items-center self-start rounded text-sm font-medium text-primary hover:underline">
           {tr("Forgot password?")}
         </Link>
         {state.message && <p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">{tr(state.message)}</p>}

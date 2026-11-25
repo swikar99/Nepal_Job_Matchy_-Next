@@ -63,10 +63,10 @@ export function TagInput({ id, label, hint, kind, value, onChange, max, placehol
           {value.length > 0 && (
             <ul aria-label={tr("{0}, added", label)} className="mb-2.5 flex flex-wrap gap-2">
               {value.map((tag) => (
-                <li key={tag} className="flex items-center gap-1 rounded-full bg-primary py-1.5 pr-1.5 pl-3.5 text-sm font-medium text-white">
-                  {tag}
+                <li key={tag} className="flex max-w-full items-center gap-1 rounded-[1.125rem] bg-primary py-1.5 pr-1.5 pl-3.5 text-sm font-medium text-white">
+                  <span className="min-w-0 break-words">{tag}</span>
                   <button type="button" onClick={() => onChange(value.filter((v) => v !== tag))} aria-label={tr("Remove {0}", tag)}
-                    className="flex size-6 items-center justify-center rounded-full outline-none hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white">
+                    className="relative flex size-6 shrink-0 items-center after:absolute after:-inset-2.5 justify-center rounded-full outline-none hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white">
                     <XIcon className="size-3.5" />
                   </button>
                 </li>
@@ -109,7 +109,7 @@ export function TagInput({ id, label, hint, kind, value, onChange, max, placehol
               className={cn(control, "pr-13")}
             />
             <button type="button" onClick={() => add(query)} disabled={!query || full} aria-label={tr("Add {0}", label.toLowerCase())}
-              className="absolute inset-y-1.5 right-1.5 flex w-9 items-center justify-center rounded-lg bg-primary text-white outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:bg-transparent disabled:text-muted-foreground">
+              className="absolute inset-y-1.5 right-1.5 flex w-9 after:absolute after:-inset-1 items-center justify-center rounded-lg bg-primary text-white outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:bg-transparent disabled:text-muted-foreground">
               <PlusIcon className="size-4" />
             </button>
             <ul id={listId} role="listbox" aria-label={tr("Suggestions")} hidden={options.length === 0}
@@ -120,7 +120,7 @@ export function TagInput({ id, label, hint, kind, value, onChange, max, placehol
                     e.preventDefault();
                     add(name);
                   }}
-                  className={cn("cursor-pointer rounded-lg px-3 py-2 hover:bg-primary-50", i === active && "bg-primary-50")}>
+                  className={cn("cursor-pointer rounded-lg px-3 py-2.5 hover:bg-primary-50", i === active && "bg-primary-50")}>
                   {name}
                 </li>
               ))}

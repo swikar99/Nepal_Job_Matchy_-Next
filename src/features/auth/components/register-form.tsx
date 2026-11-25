@@ -223,7 +223,7 @@ export function RegisterForm({ role }: { role: Role }) {
             type="button"
             disabled={pending}
             onClick={() => goTo(step === 2 ? 0 : step - 1)}
-            className="mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+            className="mb-3 inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
           >
             <ArrowLeftIcon aria-hidden className="size-4" />
             {step === 1 ? tr("Change email") : tr("Back")}
@@ -262,7 +262,7 @@ export function RegisterForm({ role }: { role: Role }) {
                 <InputOTP {...a11y} name="code" maxLength={CODE_LENGTH} inputMode="numeric" autoComplete="one-time-code"
                   pattern="^\d+$" value={values.code} onChange={(code) => set("code", code)}
                   onComplete={(code: string) => submit({ ...values, code })}>
-                  <InputOTPGroup className="w-full gap-2 sm:gap-2.5">
+                  <InputOTPGroup className="w-full gap-1.5 sm:gap-2.5">
                     {Array.from({ length: CODE_LENGTH }, (_, i) => (
                       <InputOTPSlot key={i} index={i} aria-invalid={Boolean(errors.code)} className="h-14 w-full flex-1 rounded-xl border border-primary-900/20 bg-primary-50/40 font-heading text-2xl font-bold first:rounded-xl first:border last:rounded-xl data-[active=true]:bg-background" />
                     ))}
@@ -274,7 +274,7 @@ export function RegisterForm({ role }: { role: Role }) {
               {counting ? (
                 <>{tr("You can ask for a new code in")}{" "}<span className="font-medium text-foreground tabular-nums">{clock(cooldown)}</span>.</>
               ) : (
-                <button type="button" onClick={resend} disabled={pending} className="rounded font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50">
+                <button type="button" onClick={resend} disabled={pending} className="min-h-11 rounded font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50">
                   {tr("Send a new code")}
                 </button>
               )}
@@ -318,7 +318,7 @@ export function RegisterForm({ role }: { role: Role }) {
                 <span key={label} className={cn("h-1 flex-1 rounded-full transition-colors", i < strength ? (strength === PASSWORD_RULES.length ? "bg-primary" : "bg-accent") : "bg-muted")} />
               ))}
             </div>
-            <ul aria-label={tr("Password rules")} className="grid gap-1.5 text-sm sm:grid-cols-2">
+            <ul aria-label={tr("Password rules")} className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
               {PASSWORD_RULES.map(({ label, test }) => {
                 const met = test.test(values.password);
                 return (

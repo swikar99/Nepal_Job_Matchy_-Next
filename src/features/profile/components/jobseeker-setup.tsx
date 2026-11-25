@@ -180,7 +180,7 @@ export function JobseekerSetup({ initial, provinces, industries, startAt, done }
             <>
               <TextField id="job_title" label={tr("Job title")} maxLength={100} value={experience.job_title} error={errors.job_title} onChange={(e) => setExperience({ ...experience, job_title: e.target.value })} />
               <TextField id="company_name" label={tr("Company")} autoComplete="organization" value={experience.company_name} error={errors.company_name} onChange={(e) => setExperience({ ...experience, company_name: e.target.value })} />
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <SelectField id="employment_type" label={tr("Type")} options={EMPLOYMENT_TYPES} value={experience.employment_type} onChange={(e) => setExperience({ ...experience, employment_type: e.target.value })} />
                 <TextField id="location" label={tr("Place (optional)")} maxLength={100} value={experience.location} error={errors.location} onChange={(e) => setExperience({ ...experience, location: e.target.value })} />
                 <TextField id="start_date" label={tr("Start date")} type="date" value={experience.start_date} error={errors.start_date} onChange={(e) => setExperience({ ...experience, start_date: e.target.value })} />
@@ -209,7 +209,7 @@ export function JobseekerSetup({ initial, provinces, industries, startAt, done }
           <SelectField id="degree" label={tr("Level")} placeholder={tr("Choose a level")} options={DEGREES} value={education.degree} error={errors.degree} onChange={(e) => setEducation({ ...education, degree: e.target.value })} />
           <TextField id="field_of_study" label={tr("Field of study")} placeholder={tr("Hotel management")} value={education.field_of_study} error={errors.field_of_study} onChange={(e) => setEducation({ ...education, field_of_study: e.target.value })} />
           <TextField id="institution" label={tr("School or college")} value={education.institution} error={errors.institution} onChange={(e) => setEducation({ ...education, institution: e.target.value })} />
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5">
             <TextField id="start_year" label={tr("Start year")} inputMode="numeric" maxLength={4} placeholder="2019" value={education.start_year} error={errors.start_year} onChange={(e) => setEducation({ ...education, start_year: e.target.value.replace(/\D/g, "") })} />
             <TextField id="graduation_year" label={tr("End year")} inputMode="numeric" maxLength={4} placeholder="2023" disabled={education.is_current} value={education.graduation_year} error={errors.graduation_year} onChange={(e) => setEducation({ ...education, graduation_year: e.target.value.replace(/\D/g, "") })} />
           </div>

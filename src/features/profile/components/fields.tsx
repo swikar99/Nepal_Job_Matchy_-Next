@@ -60,7 +60,7 @@ export function SelectField({ id, label, error, hint, options, placeholder, ...p
 export function CheckField({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (checked: boolean) => void }) {
   const tr = useT();
   return (
-    <label htmlFor={id} className="flex cursor-pointer items-center gap-3 text-base">
+    <label htmlFor={id} className="flex min-h-11 cursor-pointer items-center gap-3 text-base">
       <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="size-5 shrink-0 rounded accent-primary" />
       {tr(label)}
     </label>
@@ -87,7 +87,7 @@ export function Pills({ legend, name, options, value, onChange, multiple }: {
             <label
               key={option.value}
               className={cn(
-                "cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+                "flex cursor-pointer items-center rounded-full border px-4 py-2 text-sm max-md:min-h-11 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
                 on ? "border-primary bg-primary text-white" : "border-primary-900/15 hover:bg-primary-50",
               )}
             >
