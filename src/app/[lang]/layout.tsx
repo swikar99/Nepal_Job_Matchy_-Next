@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono, Mukta } from "next/font/google";
+import { Inter, Mukta } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,9 +9,7 @@ import { getT } from "@/i18n/server";
 import { SITE } from "@/lib/site";
 import "../globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mukta = Mukta({ variable: "--font-mukta", weight: ["400", "500", "600", "700"], subsets: ["devanagari", "latin"], preload: false });
 
 // "cover" lets fixed bars measure the phone's safe areas.
@@ -38,9 +36,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <Toaster theme="light" mobileOffset={{ bottom: "calc(5.5rem + env(safe-area-inset-bottom))" }} />
     </>
   );
+  // Browser extensions add attributes to these two tags before React starts. Only the tags themselves are exempt.
   return (
-    <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} ${mukta.variable} h-full antialiased ${lang === "ne" ? "nepali" : ""}`}>
-      <body className="flex min-h-full flex-col">{lang === "ne" ? <NepaliProvider>{page}</NepaliProvider> : page}</body>
+    <html lang={lang} suppressHydrationWarning className={`${inter.variable} ${mukta.variable} h-full antialiased ${lang === "ne" ? "nepali" : ""}`}>
+      <body suppressHydrationWarning className="flex min-h-full flex-col">{lang === "ne" ? <NepaliProvider>{page}</NepaliProvider> : page}</body>
     </html>
   );
 }

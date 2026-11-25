@@ -19,8 +19,8 @@ export function SiteHeader() {
         <nav aria-label={tr("Main")} className="hidden xl:block">
           <MainNav />
         </nav>
-        <div className="group/bar flex items-center gap-1 uppercase sm:gap-2 **:data-[slot=button]:text-[0.95rem] **:data-[slot=button]:font-semibold **:data-[slot=button]:tracking-[0.02em] min-[90rem]:**:data-[slot=button]:text-base">
-          <LanguageSwitch short className="max-md:h-11 max-sm:w-11 max-sm:justify-center max-sm:px-0 max-[24rem]:group-has-[[data-account=out]]/bar:hidden max-[27rem]:group-has-[[data-account=in]]/bar:hidden" />
+        <div className="group/bar flex items-center gap-1 uppercase sm:gap-2 xl:gap-1.5 2xl:gap-2 **:data-[slot=button]:text-sm **:data-[slot=button]:font-semibold **:data-[slot=button]:tracking-[0.01em] xl:**:data-[slot=button]:text-[0.8125rem] min-[85rem]:**:data-[slot=button]:text-sm 2xl:**:data-[slot=button]:text-[0.9375rem]">
+          <LanguageSwitch short className="text-sm max-md:h-11 max-sm:w-11 max-sm:border max-sm:justify-center max-sm:px-0 xl:px-2 2xl:px-3 max-[24rem]:group-has-[[data-account=out]]/bar:hidden max-[27rem]:group-has-[[data-account=in]]/bar:hidden" />
           <Suspense fallback={<SignedOutLinks />}><AccountLinks /></Suspense>
           <MobileNav links={<MobileLinks />} account={<Suspense fallback={<SignedOutMenu />}><AccountMenu /></Suspense>} />
         </div>
