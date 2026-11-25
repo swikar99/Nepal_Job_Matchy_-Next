@@ -21,8 +21,8 @@ async function EditProfile({ searchParams }: PageProps<"/[lang]/employer/profile
   if (initial === "expired") redirect("/login?next=/employer/profile/edit");
   if (!initial) return <Unavailable what={tr("Your company details")} />;
   return (
-    <div className="rounded-[2rem] border bg-card p-6 shadow-soft sm:p-10">
-      <Link href="/employer/profile" className="mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"><ArrowLeftIcon aria-hidden className="size-4" />{" "}{tr("Back to profile")}</Link>
+    <div className="rounded-[2rem] border bg-card p-5 shadow-soft sm:p-8 lg:p-10">
+      <Link href="/employer/profile" className="mb-5 inline-flex min-h-11 items-center sm:mb-8 lg:min-h-0 gap-1.5 text-sm font-medium text-primary hover:underline"><ArrowLeftIcon aria-hidden className="size-4" />{" "}{tr("Back to profile")}</Link>
       <EmployerSetup key={startAt} initial={initial} industries={industries} startAt={startAt} done={{ href: "/employer/profile", action: tr("View your profile") }} />
     </div>
   );

@@ -24,8 +24,8 @@ const BLANK: JobFormData = {
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   const tr = useT();
   return (
-    <section className="rounded-3xl border bg-card p-6 shadow-soft sm:p-8">
-      <h2 className="mb-6 font-heading text-2xl font-bold tracking-tight">{tr(title)}</h2>
+    <section className="rounded-3xl border bg-card p-5 shadow-soft sm:p-6 lg:p-8">
+      <h2 className="mb-5 font-heading text-xl font-bold tracking-tight sm:mb-6 sm:text-2xl">{tr(title)}</h2>
       <div className="space-y-6">{children}</div>
     </section>
   );
@@ -94,7 +94,7 @@ export function JobForm({ slug = null, initial, industries, plans, minimumSalary
           <FileField id="job_image" label={tr("Job photo")} hint={tr("A real photo of the work or place. JPG, PNG or WebP.")} kind="image" maxSide={1600} file={image.file} saved={!isNew} error={errors.job_image}
             onChange={(file, problem) => { setImage({ file, error: problem }); setErrors((e) => ({ ...e, job_image: problem })); }} />
         </div>
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <SelectField id="industry" label={tr("Industry")} placeholder={tr("Choose an industry")} options={industryOptions} value={data.industry} error={errors.industry} onChange={(e) => set({ industry: e.target.value })} />
           <TextField {...field("location")} label={tr("Location")} maxLength={150} placeholder={tr("Baneshwor, Kathmandu")} />
         </div>
@@ -106,7 +106,7 @@ export function JobForm({ slug = null, initial, industries, plans, minimumSalary
       <Part title={tr("Pay")}>
         <Pills legend={tr("Salary")} name="salaryKind" options={[{ value: "negotiable", label: tr("Negotiable") }, { value: "fixed", label: tr("Fixed") }, { value: "range", label: tr("Range") }]} value={[data.salaryKind]} onChange={([v]) => set({ salaryKind: v as JobFormData["salaryKind"] })} />
         {data.salaryKind !== "negotiable" && (
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <TextField {...field("min")} label={data.salaryKind === "fixed" ? tr("Pay (NPR)") : tr("Lowest pay (NPR)")} inputMode="numeric" hint={data.workType === "full_time" && minimumSalary > 0 ? tr("Full-time jobs pay at least NPR {0}.", minimumSalary.toLocaleString("en-IN")) : undefined} />
             {data.salaryKind === "range" && <TextField {...field("max")} label={tr("Highest pay (NPR)")} inputMode="numeric" />}
           </div>
@@ -120,7 +120,7 @@ export function JobForm({ slug = null, initial, industries, plans, minimumSalary
           <TagInput id="skills" kind="skills" label={tr("Skills")} max={20} value={data.skills} onChange={(skills) => set({ skills })} placeholder={tr("Type a skill and press Enter")} />
           {error("skills")}
         </div>
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           <TextField {...field("vacancies")} label={tr("Openings")} inputMode="numeric" maxLength={4} />
           <TextField {...field("experience")} label={tr("Experience (optional)")} maxLength={100} placeholder={tr("1-2 years")} />
           <TextField {...field("startDate")} label={tr("Start date (optional)")} type="date" />
@@ -134,10 +134,10 @@ export function JobForm({ slug = null, initial, industries, plans, minimumSalary
             <legend className="sr-only">{tr("Plan to post with")}</legend>
             <div className="space-y-3">
               {plans.map((plan) => (
-                <label key={plan.id} className="flex cursor-pointer items-center gap-4 rounded-2xl border p-4 has-checked:border-primary has-checked:bg-primary-50 has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
-                  <input type="radio" name="subscription" checked={data.subscription === String(plan.id)} onChange={() => set({ subscription: String(plan.id) })} className="size-5 accent-primary" />
-                  <span className="flex-1 font-semibold">{plan.name}</span>
-                  <span className="text-right text-sm text-muted-foreground">{tr("{0} {1} left{2}", plan.left, plan.left === 1 ? "post" : "posts", plan.days ? tr(", live {0} days", plan.days) : "")}</span>
+                <label key={plan.id} className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border p-4 has-checked:border-primary has-checked:bg-primary-50 has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+                  <input type="radio" name="subscription" checked={data.subscription === String(plan.id)} onChange={() => set({ subscription: String(plan.id) })} className="size-5 shrink-0 accent-primary" />
+                  <span className="min-w-0 flex-1 font-semibold break-words">{plan.name}</span>
+                  <span className="text-sm text-muted-foreground max-sm:w-full max-sm:pl-9 sm:text-right">{tr("{0} {1} left{2}", plan.left, plan.left === 1 ? "post" : "posts", plan.days ? tr(", live {0} days", plan.days) : "")}</span>
                 </label>
               ))}
             </div>
@@ -147,7 +147,7 @@ export function JobForm({ slug = null, initial, industries, plans, minimumSalary
       )}
 
       {message && <p role="alert" className="rounded-2xl bg-destructive/10 px-5 py-4 text-destructive">{tr(message)}</p>}
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Button type="submit" size="xl" variant="accent" className="h-13 px-8" disabled={pending}>{pending ? tr("Saving…") : isNew ? tr("Post job") : tr("Save changes")}</Button>
         <Button asChild size="xl" variant="outline" className="h-13"><Link href={slug ? `/employer/job/${slug}` : "/employer/jobs"}>{tr("Cancel")}</Link></Button>
       </div>

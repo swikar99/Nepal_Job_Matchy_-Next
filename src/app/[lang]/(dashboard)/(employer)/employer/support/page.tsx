@@ -16,10 +16,10 @@ async function Support() {
         <ContactForm />
         <Card>
           <h2 className="font-heading text-xl font-bold">{tr("Reach us directly")}</h2>
-          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 font-medium">
-            <li><a href={`mailto:${SITE.email}`} className="text-primary hover:underline">{SITE.email}</a></li>
-            {SITE.phones.map(({ label, href }) => <li key={href}><a href={href} className="text-primary hover:underline">{tr(label)}</a></li>)}
-            <li><a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{tr("Chat on WhatsApp")}</a></li>
+          <ul className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-1 font-medium">
+            <li><a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center break-all text-primary hover:underline">{SITE.email}</a></li>
+            {SITE.phones.map(({ label, href }) => <li key={href}><a href={href} className="inline-flex min-h-11 items-center break-all text-primary hover:underline">{tr(label)}</a></li>)}
+            <li><a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center break-all text-primary hover:underline">{tr("Chat on WhatsApp")}</a></li>
             <li className="text-muted-foreground">{tr(SITE.hours)}</li>
           </ul>
         </Card>

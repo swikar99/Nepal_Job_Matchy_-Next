@@ -35,13 +35,13 @@ async function Overview() {
     { label: tr("Hires"), value: counts?.hires ?? applicants?.filter((a) => a.status === "hired").length, href: "/employer/hires", icon: UserCheckIcon },
   ];
   return (
-    <div className="space-y-8">
-      <section className="bg-stage relative isolate flex items-end justify-between gap-6 overflow-hidden rounded-[2rem] p-7 text-white shadow-lift sm:p-10">
+    <div className="space-y-6 sm:space-y-8">
+      <section className="bg-stage relative isolate flex items-end justify-between gap-6 overflow-hidden rounded-[2rem] p-6 text-white shadow-lift sm:p-10">
         <Rings className="-top-24 -right-32 -z-10 w-[34rem] text-white/[0.05]" />
         <div className="min-w-0">
-        <h1 className="font-heading text-4xl leading-tight font-bold tracking-[-0.025em] text-balance sm:text-5xl">{session?.name || tr("Welcome")}</h1>
+        <h1 className="font-heading text-3xl leading-tight font-bold tracking-[-0.025em] text-balance sm:text-4xl xl:text-5xl">{session?.name || tr("Welcome")}</h1>
         <p className="mt-3 text-lg text-primary-100">{fresh.length > 0 ? tr("{0} new {1} to look at.", fresh.length, fresh.length === 1 ? "application" : "applications") : tr("Post a job and meet the people who fit it.")}</p>
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
           <Button asChild size="xl" variant="accent"><Link href="/employer/jobs/new">{tr("Post a job")}</Link></Button>
           <Button asChild size="xl" variant="outline" className="border-white/30 bg-white/5 text-white shadow-none hover:border-white/60 hover:bg-white/10 hover:text-white"><Link href="/employer/candidates">{tr("See candidates")}</Link></Button>
         </div>
@@ -52,7 +52,7 @@ async function Overview() {
       {applicants && applicants.length > 0 && (
         <section>
           <h2 className="mb-5 font-heading text-2xl font-bold tracking-tight sm:text-3xl">{tr("Your hiring pipeline")}</h2>
-          <ol className="grid overflow-hidden rounded-3xl shadow-soft sm:grid-cols-4">
+          <ol className="grid grid-cols-1 overflow-hidden rounded-3xl shadow-soft sm:grid-cols-4">
             {PIPELINE.map(({ status, label, tone }) => (
               <li key={status}>
                 <Link href={`/employer/candidates?status=${status}`} className={`flex h-full items-baseline gap-3 p-5 outline-none hover:brightness-105 focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:ring-inset sm:flex-col sm:gap-1 sm:p-6 ${tone}`}>

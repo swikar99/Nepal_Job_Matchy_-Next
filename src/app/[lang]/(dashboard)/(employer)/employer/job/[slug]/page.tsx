@@ -29,18 +29,18 @@ async function JobDetails({ params }: PageProps<"/[lang]/employer/job/[slug]">) 
     <div className="space-y-6">
       <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-primary-50 shadow-soft sm:aspect-[21/7]"><JobImage job={job} eager sizes="(min-width: 1024px) 65vw, 100vw" /></div>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="font-heading text-4xl leading-tight font-bold tracking-[-0.025em] text-balance sm:text-5xl">{job.title}</h1>
+        <h1 className="min-w-0 font-heading text-3xl leading-tight font-bold tracking-[-0.025em] text-balance sm:text-4xl xl:text-5xl">{job.title}</h1>
         <JobStateBadge state={job.state} />
       </div>
       {job.state === "review" && <p className="rounded-2xl bg-matchy-yellow-100 px-5 py-4">{tr("Our team is checking this job. It goes live once it's approved.")}</p>}
       {job.rejection && <p className="rounded-2xl bg-destructive/10 px-5 py-4 text-destructive">{job.rejection}</p>}
-      <div className="flex flex-wrap gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
         <Button asChild size="xl"><Link href={`/employer/job/${job.slug}/candidates`}>{tr("{0} {1}", job.applicants, job.applicants === 1 ? "applicant" : "applicants")}</Link></Button>
         <Button asChild size="xl" variant="outline"><Link href={`/employer/job/${job.slug}/edit`}>{tr("Edit")}</Link></Button>
         <JobActions slug={job.slug} title={job.title} canClose={open} />
       </div>
       <Card>
-        <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">{facts.map(([label, value]) => <div key={label}><dt className="text-sm text-muted-foreground">{tr(label)}</dt><dd className="font-semibold break-words">{tr(value)}</dd></div>)}<div><dt className="text-sm text-muted-foreground">{tr("Views")}</dt><dd className="font-semibold tabular-nums">{job.views}</dd></div></dl>
+        <dl className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">{facts.map(([label, value]) => <div key={label}><dt className="text-sm text-muted-foreground">{tr(label)}</dt><dd className="font-semibold break-words">{tr(value)}</dd></div>)}<div><dt className="text-sm text-muted-foreground">{tr("Views")}</dt><dd className="font-semibold tabular-nums">{job.views}</dd></div></dl>
       </Card>
       <Card className="space-y-8">
         <div><h2 className="mb-3 font-heading text-2xl font-bold tracking-tight">{tr("Description")}</h2><RichText html={job.description} /></div>

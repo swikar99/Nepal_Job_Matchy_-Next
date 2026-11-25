@@ -7,7 +7,7 @@ import { useT } from "#i18n";
 const ORDER = ["applied", "reviewed", "shortlisted", "hired", "rejected"];
 
 export const ApplicantCards = ({ applicants, showJob }: { applicants: Applicant[]; showJob?: boolean }) => (
-  <ul className="grid items-start gap-4 min-[110rem]:grid-cols-2">{applicants.map((a) => <ApplicantCard key={a.id} applicant={a} showJob={showJob} />)}</ul>
+  <ul className="grid grid-cols-1 items-start gap-4 min-[110rem]:grid-cols-2">{applicants.map((a) => <ApplicantCard key={a.id} applicant={a} showJob={showJob} />)}</ul>
 );
 
 export function ApplicantList({ applicants, base, status, showJob }: { applicants: Applicant[]; base: string; status: string; showJob?: boolean }) {

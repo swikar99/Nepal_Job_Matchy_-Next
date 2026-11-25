@@ -25,7 +25,7 @@ export function SaveApplicant({ id, name, saved }: { id: number; name: string; s
   const { pending, run } = useRun();
   return (
     <button type="button" aria-pressed={saved} aria-label={saved ? tr("Remove {0} from saved", name) : tr("Save {0}", name)} disabled={pending} onClick={() => run(() => saveApplicant(id, !saved))}
-      className="flex size-11 items-center justify-center rounded-full text-primary outline-none hover:bg-primary-50 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50">
+      className="flex size-11 shrink-0 items-center justify-center rounded-full text-primary outline-none hover:bg-primary-50 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50">
       <BookmarkIcon aria-hidden className={cn("size-5", saved && "fill-current")} />
     </button>
   );

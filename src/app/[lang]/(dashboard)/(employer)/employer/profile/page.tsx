@@ -49,7 +49,7 @@ async function Profile() {
           facts={[
             [tr("Email"), session?.email], [tr("Industry"), c.industry_type], [tr("Organization"), c.organization_type],
             [tr("Team size"), c.company_size && tr("{0} people", c.company_size)], [tr("Founded"), c.founded_year],
-            [tr("Website"), isWebsite(c.website) ? <a key="site" href={c.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{c.website.replace(/^https?:\/\//i, "")}</a> : c.website],
+            [tr("Website"), isWebsite(c.website) ? <a key="site" href={c.website} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center break-all text-primary hover:underline">{c.website.replace(/^https?:\/\//i, "")}</a> : c.website],
           ]}
         />
       </ProfileSection>

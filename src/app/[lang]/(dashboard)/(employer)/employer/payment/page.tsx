@@ -22,11 +22,11 @@ async function Payment({ searchParams }: PageProps<"/[lang]/employer/payment">) 
   return (
     <>
       <PageTitle tone="navy" title={tr("Your plan")} />
-      <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <Card>
           <h2 className="font-heading text-2xl font-bold tracking-tight">{tr("Activate {0}", plan.name)}</h2>
           <p className="mt-3 max-w-xl leading-relaxed">{tr("Paying online isn't available on this page yet. Send us a message and our team will set up your plan and take payment.")}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild size="xl" variant="accent"><a href={`${SITE.whatsapp}${SITE.whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(note)}`} target="_blank" rel="noopener noreferrer">{tr("Message us on WhatsApp")}</a></Button>
             <Button asChild size="xl" variant="outline"><a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${plan.name} plan`)}&body=${encodeURIComponent(note)}`}>{tr("Email us")}</a></Button>
           </div>
@@ -34,9 +34,9 @@ async function Payment({ searchParams }: PageProps<"/[lang]/employer/payment">) 
         <Card>
           <h2 className="font-heading text-xl font-bold">{tr("Summary")}</h2>
           <dl className="mt-4 divide-y">
-            {[[tr("Plan"), plan.name], [tr("Job posts"), String(tier.maxJobs)], [tr("Live for"), tr("{0} days", tier.days)], [tr("Total"), price]].map(([label, value]) => <div key={label} className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">{tr(label)}</dt><dd className="font-semibold">{value}</dd></div>)}
+            {[[tr("Plan"), plan.name], [tr("Job posts"), String(tier.maxJobs)], [tr("Live for"), tr("{0} days", tier.days)], [tr("Total"), price]].map(([label, value]) => <div key={label} className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">{tr(label)}</dt><dd className="min-w-0 text-right font-semibold">{value}</dd></div>)}
           </dl>
-          <Link href="/employer/packages" className="mt-4 inline-block font-semibold text-primary hover:underline">{tr("Change plan")}</Link>
+          <Link href="/employer/packages" className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary hover:underline">{tr("Change plan")}</Link>
         </Card>
       </div>
     </>
