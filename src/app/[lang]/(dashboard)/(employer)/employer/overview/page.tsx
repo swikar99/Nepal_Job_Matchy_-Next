@@ -17,7 +17,6 @@ export const generateMetadata = pageMetadata({ title: "Overview" });
 
 const PIPELINE = [
   { status: "applied", label: "New", tone: "bg-primary-100 text-primary-900" },
-  { status: "reviewed", label: "Reviewed", tone: "bg-matchy-sky-200 text-primary-900" },
   { status: "shortlisted", label: "Shortlisted", tone: "bg-matchy-yellow-200 text-primary-900" },
   { status: "hired", label: "Hired", tone: "bg-accent text-primary-900" },
 ];
@@ -25,7 +24,8 @@ const PIPELINE = [
 async function Overview() {
   const tr = await getT();
   const now = await requestTime();
-  const [session, jobs, applicants, counts] = await Promise.all([requireSession("employer"), loadPostedJobs(now), loadApplicants(), loadCounts()]);
+  const [session, jobs, loaded, counts] = await Promise.all([requireSession("employer"), loadPostedJobs(now), loadApplicants(), loadCounts()]);
+  const applicants = loaded?.list;
   const live = jobs?.filter((j) => j.state === "live");
   const fresh = applicants?.filter((a) => a.status === "applied") ?? [];
   const stats = [
@@ -52,7 +52,7 @@ async function Overview() {
       {applicants && applicants.length > 0 && (
         <section>
           <h2 className="mb-5 font-heading text-2xl font-bold tracking-tight sm:text-3xl">{tr("Your hiring pipeline")}</h2>
-          <ol className="grid grid-cols-1 overflow-hidden rounded-3xl shadow-soft sm:grid-cols-4">
+          <ol className="grid grid-cols-1 overflow-hidden rounded-3xl shadow-soft sm:grid-cols-3">
             {PIPELINE.map(({ status, label, tone }) => (
               <li key={status}>
                 <Link href={`/employer/candidates?status=${status}`} className={`flex h-full items-baseline gap-3 p-5 outline-none hover:brightness-105 focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:ring-inset sm:flex-col sm:gap-1 sm:p-6 ${tone}`}>

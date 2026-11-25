@@ -115,7 +115,7 @@ export async function deleteJob(slug: string): Promise<SaveResult> {
 
 /* ---- Applicants ---- */
 
-const STATUSES = ["applied", "reviewed", "shortlisted", "hired", "rejected"];
+const STATUSES = ["applied", "shortlisted", "hired", "rejected"];
 
 export async function setStatus(rawId: number, status: string): Promise<SaveResult> {
   const id = idOf(rawId);
@@ -127,12 +127,14 @@ export async function setStatus(rawId: number, status: string): Promise<SaveResu
   return result;
 }
 
-export async function saveApplicant(rawId: number, save: boolean): Promise<SaveResult> {
+/** Bookmarks an application, or removes the bookmark with this id. */
+export async function saveApplicant(rawId: number, rawSavedId: number | null): Promise<SaveResult> {
   const id = idOf(rawId);
-  if (!id) return NO_APPLICANT;
-  const result = save
+  const savedId = rawSavedId === null ? null : idOf(rawSavedId);
+  if (!id || (rawSavedId !== null && !savedId)) return NO_APPLICANT;
+  const result = savedId === null
     ? await privateSave("/api/employer/save-applicant/", { application: id }, "POST")
-    : await privateSave(`/api/employer/saved-applicants/${id}/remove/`, {}, "DELETE");
+    : await privateSave(`/api/employer/saved-applicants/${savedId}/remove/`, {}, "DELETE");
   if (result.ok) refresh();
   return result;
 }

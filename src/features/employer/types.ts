@@ -25,7 +25,9 @@ export type Applicant = {
   phone: string;
   photo: string | null;
   headline: string;
-  education: string;
+  experience: string[];
+  education: string[];
+  languages: string[];
   place: string;
   bio: string;
   skills: string[];
@@ -36,7 +38,8 @@ export type Applicant = {
   videoUrl: string | null;
   coverLetter: string;
   score: number | null;
-  saved: boolean;
+  /** The bookmark's own id, which removing it needs. */
+  savedId: number | null;
 };
 
 export type Subscription = {

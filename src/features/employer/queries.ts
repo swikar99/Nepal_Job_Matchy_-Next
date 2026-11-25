@@ -120,13 +120,17 @@ export async function getMinimumSalary() {
 
 /* ---- Applicants ---- */
 
-const STATUS = [["hire", "hired"], ["accept", "hired"], ["short", "shortlisted"], ["review", "reviewed"], ["reject", "rejected"], ["pend", "applied"]] as const;
+const STATUS = [["hire", "hired"], ["accept", "hired"], ["short", "shortlisted"], ["reject", "rejected"]] as const;
 const toStatus = (value: unknown) => STATUS.find(([part]) => str(value).toLowerCase().includes(part))?.[1] ?? "applied";
 
 function toApplicant(r: Row, job: { title?: string; slug?: string } = {}): Applicant {
   const p = { ...asRow(r.applicant), ...asRow(r.jobseekerProfile), ...asRow(r.applicant_profile) };
   const rawJob = asRow(r.job);
   const preference = asRow(p.job_preference);
+  const jobs = rows(p.work_experiences);
+  const detail = (key: string) => str(asRow(p[key]).name);
+  const years = (from: unknown, to: unknown, now: unknown) => [str(from).slice(0, 4), now === true ? "now" : str(to).slice(0, 4)].filter(Boolean).join(" – ");
+  const line = (...parts: string[]) => parts.filter(Boolean).join(", ");
   const score = r.match_score == null || r.match_score === "" ? null : Math.round(num(r.match_score));
   return {
     id: num(r.application_id ?? r.id),
@@ -134,19 +138,21 @@ function toApplicant(r: Row, job: { title?: string; slug?: string } = {}): Appli
     email: str(r.applicant_email) || str(r.candidate_email) || str(p.user_email),
     phone: str(p.phone) || str(r.applicant_phone) || str(r.candidate_phone),
     photo: mediaUrl(p.profile_picture_url ?? p.profile_picture ?? r.applicant_profile_picture),
-    headline: str(p.current_job_title) || strings(preference.current_job_title).join(", "),
-    education: [str(p.highest_education), str(p.field_of_study)].filter(Boolean).join(", "),
-    place: tidyLocation([str(p.area), str(p.city) || str(asRow(p.district_detail).name)].filter(Boolean).join(", ")),
+    headline: str(p.current_job_title) || strings(preference.current_job_title).join(", ") || str((jobs.find((j) => j.is_current === true) ?? jobs[0])?.job_title),
+    experience: jobs.map((j) => line(str(j.job_title), str(j.company_name), years(j.start_date, j.end_date, j.is_current))).filter(Boolean),
+    education: rows(p.educations).map((e) => line(str(e.degree), str(e.field_of_study), str(e.institution), years(e.start_year, e.graduation_year, e.is_current))).filter(Boolean),
+    languages: rows(p.languages).map((l) => str(l.language)).filter(Boolean),
+    place: tidyLocation(line(str(p.area), detail("municipality_detail"), detail("district_detail"))),
     bio: str(p.bio),
     skills: skillNames(p.skills),
     status: toStatus(r.status ?? r.application_status),
     jobTitle: str(rawJob.title) || str(r.job_title) || job.title || "",
     jobSlug: str(rawJob.slug) || str(r.job_slug) || job.slug || null,
     appliedAt: str(r.applied_at) || str(r.application_date) || str(r.created_at) || null,
-    videoUrl: mediaUrl(r.video_resume_url ?? r.video_resume),
+    videoUrl: mediaUrl(asRow(r.profile_video_resume_detail).video_url ?? r.video_resume_url),
     coverLetter: str(r.cover_letter),
     score: score && score > 0 ? score : null,
-    saved: false,
+    savedId: null,
   };
 }
 
@@ -160,24 +166,51 @@ const readSaved = cache(async () => {
 });
 
 const markSaved = async (list: Applicant[]) => {
-  const ids = new Set(((await readSaved()) ?? []).map((r) => num(r.application_id ?? r.application)));
-  return list.map((a) => ({ ...a, saved: ids.has(a.id) })).sort(newest);
+  const ids = new Map(((await readSaved()) ?? []).map((r) => [num(r.application_id ?? r.application), num(r.id)]));
+  return list.map((a) => ({ ...a, savedId: ids.get(a.id) ?? null })).sort(newest);
 };
 
-export const loadApplicants = cache(async (): Promise<Applicant[] | null> => {
-  const list = await readAll("/api/applications/", "employer");
-  return list && markSaved(list.map((r) => toApplicant(r)));
+const readJobApplications = async (slug: string): Promise<Row[] | null> => {
+  const result = await privateGet(`/api/employer/jobs/${slug}/applications/?page_size=100`, "employer");
+  if (!result || result.status >= 400) return null;
+  const data = asRow(result.data);
+  return rows(data.applications ?? data.data ?? result.data);
+};
+
+/** `missing` names the jobs whose applications couldn't be read. */
+export type Applicants = { list: Applicant[]; missing: string[] };
+
+/**
+ * Everyone who applied to any of the employer's jobs. The API has no single list
+ * for employers (/api/applications/ is for job seekers only), so each job is asked.
+ */
+export const loadApplicants = cache(async (): Promise<Applicants | null> => {
+  const all = await readAll("/api/employer/jobs/", "employer");
+  if (!all) return null;
+  const queue = all.filter((j) => isSlug(str(j.slug)) && j.application_count !== 0);
+  const wanted = queue.length;
+  const list: Applicant[] = [];
+  const missing: string[] = [];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      const slug = str(job.slug);
+      const title = str(job.title);
+      const found = (await readJobApplications(slug)) ?? (await readJobApplications(slug));
+      if (found) list.push(...found.map((r) => toApplicant(r, { title, slug })));
+      else missing.push(title || slug);
+    }
+  }));
+  return wanted > 0 && missing.length === wanted ? null : { list: await markSaved(list), missing };
 });
 
 export async function loadJobApplicants(slug: string, title: string): Promise<Applicant[] | null> {
   if (!isSlug(slug)) return null;
-  const [result, matches] = await Promise.all([
-    privateGet(`/api/employer/jobs/${slug}/applications/?page_size=100`, "employer"),
+  const [found, matches] = await Promise.all([
+    readJobApplications(slug),
     // Matching is a paid feature, so a refusal just means no scores.
     privateGet(`/api/matching/candidates/${slug}/?min_score=0`, "employer"),
   ]);
-  if (!result || result.status >= 400) return null;
-  const data = asRow(result.data);
+  if (!found) return null;
   const scores = new Map<string, number>();
   if (matches && matches.status < 400) {
     for (const m of rows(asRow(matches.data).matches ?? matches.data)) {
@@ -185,13 +218,13 @@ export async function loadJobApplicants(slug: string, title: string): Promise<Ap
       if (email) scores.set(email, Math.round(num(m.match_score)));
     }
   }
-  const list = rows(data.applications ?? data.data ?? result.data).map((r) => toApplicant(r, { title, slug }));
+  const list = found.map((r) => toApplicant(r, { title, slug }));
   return markSaved(list.map((a) => ({ ...a, score: a.score ?? scores.get(a.email.toLowerCase()) ?? null })));
 }
 
 export async function loadSaved(): Promise<Applicant[] | null> {
   const list = await readSaved();
-  return list && list.map((r) => ({ ...toApplicant({ ...r, application_id: r.application_id ?? r.application }), saved: true })).filter((a) => a.id > 0).sort(newest);
+  return list && list.map((r) => ({ ...toApplicant({ ...r, application_id: r.application_id ?? r.application }), savedId: num(r.id) || null })).filter((a) => a.id > 0).sort(newest);
 }
 
 /* ---- Plans and totals ---- */

@@ -4,11 +4,17 @@ import { ApplicantCard } from "./applicant-card";
 import { FilterTabs } from "./tabs";
 import { useT } from "#i18n";
 
-const ORDER = ["applied", "reviewed", "shortlisted", "hired", "rejected"];
+const ORDER = ["applied", "shortlisted", "hired", "rejected"];
 
 export const ApplicantCards = ({ applicants, showJob }: { applicants: Applicant[]; showJob?: boolean }) => (
   <ul className="grid grid-cols-1 items-start gap-4 min-[110rem]:grid-cols-2">{applicants.map((a) => <ApplicantCard key={a.id} applicant={a} showJob={showJob} />)}</ul>
 );
+
+/** Says which jobs' applications couldn't be read, so nobody thinks they're seeing everyone. */
+export function MissingApplicants({ jobs }: { jobs: string[] }) {
+  const tr = useT();
+  return jobs.length > 0 && <p role="status" className="mb-6 rounded-2xl bg-matchy-yellow-100 px-5 py-4">{tr("We couldn't load the people who applied for: {0}. Refresh the page to try again.", jobs.join(", "))}</p>;
+}
 
 export function ApplicantList({ applicants, base, status, showJob }: { applicants: Applicant[]; base: string; status: string; showJob?: boolean }) {
   const tr = useT();

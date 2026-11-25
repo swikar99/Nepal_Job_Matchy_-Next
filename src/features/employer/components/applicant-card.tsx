@@ -22,7 +22,7 @@ export function ApplicantCard({ applicant: a, showJob }: { applicant: Applicant;
         <div className="flex items-center gap-3 max-sm:w-full">
           {a.score !== null && <ScoreRing value={a.score} />}
           <Status status={a.status} />
-          <span className="max-sm:ml-auto"><SaveApplicant id={a.id} name={a.name} saved={a.saved} /></span>
+          <span className="max-sm:ml-auto"><SaveApplicant id={a.id} name={a.name} savedId={a.savedId} /></span>
         </div>
       </div>
 
@@ -38,7 +38,9 @@ export function ApplicantCard({ applicant: a, showJob }: { applicant: Applicant;
             {a.bio && <p className="leading-relaxed whitespace-pre-line">{a.bio}</p>}
             {a.coverLetter && <div><h3 className="font-semibold">{tr("Message")}</h3><p className="mt-1 leading-relaxed whitespace-pre-line">{a.coverLetter}</p></div>}
             <dl className="space-y-2">
-              {a.education && <div><dt className="text-sm text-muted-foreground">{tr("Education")}</dt><dd className="font-medium">{a.education}</dd></div>}
+              {([[tr("Experience"), a.experience], [tr("Education"), a.education], [tr("Languages"), a.languages]] as const).map(([label, items]) => items.length > 0 && (
+                <div key={label}><dt className="text-sm text-muted-foreground">{label}</dt>{items.map((item, i) => <dd key={i} className="font-medium">{item}</dd>)}</div>
+              ))}
             </dl>
             <ul className="space-y-2">
               {a.email && <li><a href={`mailto:${a.email}`} className={contact}><MailIcon aria-hidden className="size-4 shrink-0" />{a.email}</a></li>}

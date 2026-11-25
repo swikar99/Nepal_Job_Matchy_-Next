@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { ApplicantList } from "@/features/employer/components/applicant-list";
+import { ApplicantList, MissingApplicants } from "@/features/employer/components/applicant-list";
 import { loadApplicants } from "@/features/employer/queries";
 import { Empty, Loading, PageTitle, Unavailable } from "@/features/jobseeker/components/ui";
 import { getT } from "@/i18n/server";
@@ -11,10 +11,12 @@ async function Candidates({ searchParams }: PageProps<"/[lang]/employer/candidat
   const tr = await getT();
   const raw = (await searchParams).status;
   const status = typeof raw === "string" ? raw : "";
-  const applicants = await loadApplicants();
+  const loaded = await loadApplicants();
+  const applicants = loaded?.list;
   return (
     <>
       <PageTitle tone="sky" title={tr("Candidates")} lead={tr("Everyone who has applied to your jobs.")} />
+      <MissingApplicants jobs={loaded?.missing ?? []} />
       {!applicants ? <Unavailable what={tr("Applications")} /> : applicants.length === 0 ? (
         <Empty title={tr("No applications yet")} text={tr("Post a job and the people who apply show up here.")} action={{ label: "Post a job", href: "/employer/jobs/new" }} />
       ) : <ApplicantList applicants={applicants} base="/employer/candidates" status={status} showJob />}
