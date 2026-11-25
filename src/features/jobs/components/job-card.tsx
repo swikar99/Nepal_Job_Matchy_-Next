@@ -9,8 +9,8 @@ import type { Job } from "../types";
 import { CompanyLogo } from "./company-logo";
 import { useT } from "#i18n";
 
-/** Pass `eager` when the photo can be on screen as the page opens. */
-export function JobImage({ job, sizes, eager }: { job: Pick<Job, "image" | "company">; sizes: string; eager?: boolean }) {
+/** Pass `eager` when the photo can be on screen as the page opens, and `priority` to load it before or after the rest. */
+export function JobImage({ job, sizes, eager, priority }: { job: Pick<Job, "image" | "company">; sizes: string; eager?: boolean; priority?: "high" | "low" }) {
   if (!job.image) {
     return (
       <div className={cn("@container relative flex size-full items-center justify-center overflow-hidden", toneOf(job.company))}>
@@ -21,7 +21,7 @@ export function JobImage({ job, sizes, eager }: { job: Pick<Job, "image" | "comp
       </div>
     );
   }
-  return <Image src={job.image} alt="" fill sizes={sizes} loading={eager ? "eager" : "lazy"} draggable={false} className="object-cover" />;
+  return <Image src={job.image} alt="" fill sizes={sizes} loading={eager ? "eager" : "lazy"} fetchPriority={priority} draggable={false} className="object-cover" />;
 }
 
 /** The most cards a first row can hold. */

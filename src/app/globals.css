@@ -92,17 +92,37 @@
   }
 }
 
-/* Eases content in as it scrolls into view. Needs no JavaScript. */
+/* Eases content in as it scrolls into view. Needs no JavaScript. It takes the same
+   distance for short and tall items; `--i` makes neighbours follow one another. */
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(2rem); }
+  from { opacity: 0; transform: translateY(1.75rem) scale(0.985); }
 }
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      animation: reveal linear both;
+      animation: reveal cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-timeline: view();
-      animation-range: entry 5% entry 55%;
+      animation-range: entry calc(var(--i, 0) * 2rem) entry calc(11rem + var(--i, 0) * 2rem);
     }
+  }
+}
+
+/* Plays once as the page opens. `--i` sets the order. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.25rem); }
+}
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms) both;
+  }
+}
+/* Cards beside the deck open out from behind it. */
+@keyframes fan-out {
+  from { opacity: 0; transform: translateX(var(--from, 0)) scale(0.85); }
+}
+@utility fan-out {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fan-out 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i, 0) * 90ms) both;
   }
 }
 
@@ -116,7 +136,7 @@
   to { transform: translateX(-50%); }
 }
 @utility marquee {
-  animation: marquee 32s linear infinite;
+  animation: marquee 48s linear infinite;
   &:hover { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
@@ -124,9 +144,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-bricolage);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -258,8 +277,7 @@
 
 /* Devanagari needs its own font, no letter squeezing and taller lines for its marks. */
 html.nepali {
-  --font-geist-sans: var(--font-mukta);
-  --font-bricolage: var(--font-mukta);
+  --font-inter: var(--font-mukta);
 }
 html.nepali :is(h1, h2, h3, p, dd, dt, span, a, button, label, li, legend) { letter-spacing: 0; }
 html.nepali :is(h1, h2) { line-height: 1.3; }

@@ -31,9 +31,9 @@ function StepVisual({ index }: { index: number }) {
       <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-primary"><CheckIcon className="size-4" /> {tr("Profile ready")}</p>
     </div>
   </div>,
-  <div key="swipe" className="absolute inset-0 flex items-center justify-center bg-accent pb-6">
-    <div className="absolute h-60 w-48 translate-x-6 rotate-[9deg] overflow-hidden rounded-3xl opacity-70 shadow-soft"><Photo src="/images/home/restaurant.webp" sizes="192px" className="object-[25%_50%]" /></div>
-    <div className="relative h-64 w-52 -rotate-3 overflow-hidden rounded-3xl shadow-lift"><Photo src="/images/home/rider.webp" sizes="208px" className="object-[45%_50%]" /></div>
+  <div key="swipe" className="absolute inset-0 flex items-center justify-center bg-accent pb-8">
+    <div className="absolute aspect-[4/5] h-[62%] translate-x-6 rotate-[9deg] overflow-hidden rounded-3xl opacity-70 shadow-soft"><Photo src="/images/home/restaurant.webp" sizes="192px" className="object-[25%_50%]" /></div>
+    <div className="relative aspect-[4/5] h-[68%] -rotate-3 overflow-hidden rounded-3xl shadow-lift"><Photo src="/images/home/rider.webp" sizes="208px" className="object-[45%_50%]" /></div>
     <span className="absolute bottom-5 left-1/2 flex size-14 -translate-x-[4.5rem] items-center justify-center rounded-full bg-white text-foreground shadow-lift"><XIcon className="size-6" /></span>
     <span className="absolute bottom-5 left-1/2 flex size-14 translate-x-4 items-center justify-center rounded-full bg-primary text-white shadow-lift"><HeartIcon className="size-6 fill-current" /></span>
   </div>,
@@ -52,15 +52,15 @@ function StepVisual({ index }: { index: number }) {
 export function HowItWorks() {
   const tr = useT();
   return (
-    <section className="py-14 sm:py-20">
+    <section className="py-[clamp(2.5rem,4.5vw,6rem)]">
       <Container>
         <Heading title={tr("From hello to hired in three steps")} />
-        <ol className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <ol className="mt-6 grid grid-cols-1 gap-8 sm:mt-8 md:grid-cols-3 md:gap-4 lg:gap-5">
           {STEPS.map(({ title, description }, i) => (
-            <li key={title} className="reveal group">
-              <div aria-hidden className="relative h-96 overflow-hidden rounded-3xl shadow-soft"><StepVisual index={i} /></div>
-              <h3 className="mt-6 font-heading text-2xl font-bold tracking-tight"><span className="text-primary-500">{i + 1}.</span> {tr(title)}</h3>
-              <p className="mt-2 text-lg text-muted-foreground">{tr(description)}</p>
+            <li key={title} className="reveal group" style={{ "--i": i } as React.CSSProperties}>
+              <div aria-hidden className="relative h-[clamp(14rem,72vw,19rem)] overflow-hidden rounded-3xl shadow-soft md:h-[clamp(17rem,21vw,26rem)]"><StepVisual index={i} /></div>
+              <h3 className="mt-4 font-heading text-xl font-bold tracking-tight"><span className="text-primary-500">{i + 1}.</span> {tr(title)}</h3>
+              <p className="mt-1.5 text-base text-muted-foreground">{tr(description)}</p>
             </li>
           ))}
         </ol>
@@ -69,8 +69,8 @@ export function HowItWorks() {
   );
 }
 
-const tile = "reveal relative flex flex-col overflow-hidden rounded-3xl p-6 sm:p-8";
-const tileTitle = "font-heading text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl";
+const tile = "reveal relative flex flex-col overflow-hidden rounded-3xl p-5 sm:p-6";
+const tileTitle = "font-heading text-xl leading-tight font-bold tracking-tight text-balance sm:text-2xl";
 
 function PhotoTile({ src, icon: Icon, title, text, wide, position, children }: {
   src: string;
@@ -83,15 +83,15 @@ function PhotoTile({ src, icon: Icon, title, text, wide, position, children }: {
 }) {
   const tr = useT();
   return (
-    <div className={cn(tile, "group isolate min-h-80 bg-primary-900 text-white", wide && "sm:col-span-2")}>
+    <div className={cn(tile, "group isolate min-h-[clamp(11rem,50vw,15rem)] sm:min-h-0 bg-primary-900 text-white", wide && "sm:col-span-2")}>
       <div className="absolute inset-0 -z-10">
         <Photo src={src} className={position} sizes={wide ? "(min-width: 1024px) 40vw, 80vw" : "(min-width: 1024px) 40vw, 60vw"} />
         {/* Keeps the words readable over any photo. */}
         <div className="absolute inset-0 bg-linear-to-t from-primary-900 from-5% via-primary-900/70 via-40% to-transparent to-75%" />
       </div>
-      <span aria-hidden className="flex size-12 items-center justify-center rounded-2xl bg-accent text-primary-900"><Icon className="size-6" /></span>
-      <h3 className={cn(tileTitle, "mt-auto pt-16")}>{tr(title)}</h3>
-      {text && <p className="mt-2 text-lg text-white/90">{tr(text)}</p>}
+      <span aria-hidden className="flex size-11 items-center justify-center rounded-2xl bg-accent text-primary-900"><Icon className="size-6" /></span>
+      <h3 className={cn(tileTitle, "mt-auto pt-8")}>{tr(title)}</h3>
+      {text && <p className="mt-1.5 text-base text-white/90">{tr(text)}</p>}
       {children}
     </div>
   );
@@ -100,18 +100,18 @@ function PhotoTile({ src, icon: Icon, title, text, wide, position, children }: {
 export function Features() {
   const tr = useT();
   return (
-    <section className="py-14 sm:py-20">
+    <section className="py-[clamp(2.5rem,4.5vw,6rem)]">
       <Container>
         <Heading title={tr("Built around people, not paperwork")} lead={tr("Everything you need to get to know each other before day one.")} />
-        <div className="mt-12 grid grid-cols-1 auto-rows-[minmax(17rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 sm:auto-rows-[minmax(clamp(13rem,14.5vw,19rem),auto)] gap-4 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className={cn(tile, "bg-matchy-sky-100 sm:col-span-2 lg:row-span-2")}>
             <h3 className={tileTitle}>{tr("Your job search, in your pocket")}</h3>
-            <p className="mt-3 max-w-sm text-lg text-foreground/75">{tr("Browse, swipe and chat from your phone.")}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <p className="mt-2 max-w-sm text-base text-foreground/75">{tr("Browse, swipe and chat from your phone.")}</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="xl"><a href={SITE.playStore} target="_blank" rel="noopener noreferrer">{tr("Google Play")}</a></Button>
               <Button asChild size="xl" variant="outline"><a href={SITE.appStore} target="_blank" rel="noopener noreferrer">{tr("App Store")}</a></Button>
             </div>
-            <Image src="/images/app-hand.webp" alt={tr("The JOB MATCHY Nepal app on a phone")} width={900} height={800} className="mt-auto -mb-8 w-full max-w-md self-center pt-8 lg:max-w-lg" />
+            <Image src="/images/app-hand.webp" alt={tr("The JOB MATCHY Nepal app on a phone")} width={900} height={800} className="mt-auto -mb-8 w-full max-w-72 self-center pt-6 sm:max-w-sm" />
           </div>
           <PhotoTile src="/images/home/laptop.webp" icon={SparklesIcon} title={tr("AI finds the jobs that fit you")} position="object-[50%_35%]" wide>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -134,25 +134,25 @@ export function Employers() {
   const tr = useT();
   return (
     <section className="p-2 sm:p-3">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-primary-900 py-16 text-white sm:py-24 lg:rounded-[2.5rem]">
+      <div className="relative isolate overflow-hidden rounded-[2rem] bg-primary-900 py-[clamp(2.5rem,4vw,5rem)] text-white lg:rounded-[2.5rem]">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50rem_34rem_at_0%_100%,var(--color-primary-700),transparent_70%)]" />
-        <Container inset className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
+        <Container inset className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Heading title={tr("Hiring? Meet people, not piles of CVs")} lead={tr("Post a job, see the best matches first and start a conversation.")} />
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="xl" variant="accent"><Link href="/employer-register">{tr("Post a job free")}</Link></Button>
               <Button asChild size="xl" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"><Link href="/pricing">{tr("See pricing")}</Link></Button>
             </div>
           </div>
           <ul>
             {SERVICES.map(({ slug, name, summary }) => (
-              <li key={slug} className="border-t border-white/15 last:border-b">
-                <Link href={`/services/${slug}`} className="group flex items-start gap-4 py-6 sm:gap-6 sm:py-7 outline-none focus-visible:ring-3 focus-visible:ring-white/50">
+              <li key={slug} className="reveal border-t border-white/15 last:border-b">
+                <Link href={`/services/${slug}`} className="group flex items-start gap-4 py-4 sm:gap-6 sm:py-5 outline-none focus-visible:ring-3 focus-visible:ring-white/50">
                   <span className="min-w-0 flex-1">
-                    <span className="font-heading text-2xl font-bold transition-colors group-hover:text-accent sm:text-3xl">{tr(name)}</span>
-                    <span className="mt-2 block text-lg text-primary-100">{tr(summary)}</span>
+                    <span className="font-heading text-lg font-bold transition-colors group-hover:text-accent sm:text-xl">{tr(name)}</span>
+                    <span className="mt-1 block text-base text-primary-100">{tr(summary)}</span>
                   </span>
-                  <ArrowRightIcon aria-hidden className="mt-2 size-6 shrink-0 text-accent transition-transform group-hover:translate-x-2 motion-reduce:transition-none" />
+                  <ArrowRightIcon aria-hidden className="mt-1 size-5 shrink-0 text-accent transition-transform group-hover:translate-x-2 motion-reduce:transition-none" />
                 </Link>
               </li>
             ))}
@@ -168,16 +168,16 @@ export function Closing() {
   return (
     <section className="p-2 pb-2 sm:p-3 sm:pb-3">
       <div className="overflow-hidden rounded-[2rem] bg-accent text-accent-foreground lg:rounded-[2.5rem]">
-        <Container inset className="grid grid-cols-1 items-end gap-6 pt-14 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:pt-20">
-          <div className="pb-4 md:pb-20">
-            <h2 className="font-heading text-4xl leading-[0.98] min-[24rem]:text-5xl font-bold tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl">{tr("Your next match is waiting")}</h2>
-            <p className="mt-5 max-w-md text-lg sm:text-xl">{tr("Make a profile in minutes. No CV needed.")}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Container inset className="grid grid-cols-1 items-end gap-6 pt-[clamp(2.5rem,4vw,5rem)] md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="reveal pb-4 md:pb-[clamp(2.5rem,4vw,5rem)]">
+            <h2 className="font-heading text-[2rem] leading-[1.05] font-bold tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.25rem]">{tr("Your next match is waiting")}</h2>
+            <p className="mt-4 max-w-md text-base sm:text-lg">{tr("Make a profile in minutes. No CV needed.")}</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="xl"><Link href="/jobseeker-register">{tr("Create your profile")}</Link></Button>
               <Button asChild size="xl" variant="outline" className="border-primary/30 bg-transparent hover:bg-white/30"><Link href="/jobs">{tr("Browse jobs")}</Link></Button>
             </div>
           </div>
-          <Image src="/images/mascot.webp" alt="" width={700} height={700} className="mx-auto -mb-3 w-64 md:w-full md:max-w-sm" />
+          <Image src="/images/mascot.webp" alt="" width={700} height={700} className="mx-auto -mb-3 w-44 md:w-full md:max-w-72 2xl:max-w-88" />
         </Container>
       </div>
     </section>

@@ -43,12 +43,6 @@ export type ApiJob = {
 
 type ApiPage = { next: string | null; results: ApiJob[] };
 
-/**
- * The old site hid listings posted by the platform's own account. Empty this
- * set to show them.
- */
-const HIDDEN_EMPLOYERS = new Set(["job matchy nepal"]);
-
 export function toJob(job: ApiJob): Job {
   const company = job.employer_name ?? job.employer?.full_name ?? "";
   const location = tidyLocation(job.location_name ?? "Nepal");
@@ -72,7 +66,7 @@ export function toJob(job: ApiJob): Job {
   };
 }
 
-/** All public jobs, newest first. Returns null when the API can't be reached. */
+/** Every live job, newest first. The API leaves out expired and inactive ones. Returns null when the API can't be reached. */
 export async function getJobs(): Promise<Job[] | null> {
   "use cache";
   try {
@@ -86,7 +80,7 @@ export async function getJobs(): Promise<Job[] | null> {
     }
     cacheLife("minutes");
     return jobs
-      .filter((j) => j.slug && !HIDDEN_EMPLOYERS.has((j.employer_name ?? "").trim().toLowerCase()))
+      .filter((j) => j.slug)
       .map(toJob);
   } catch {
     cacheLife("seconds");
