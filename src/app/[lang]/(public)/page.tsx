@@ -4,7 +4,11 @@ import { HiringNow, LatestJobs, LatestJobsSkeleton, Places } from "@/features/ma
 import { Closing, Employers, Features, HowItWorks } from "@/features/marketing/home/story";
 import { pageMetadata } from "@/i18n/metadata";
 
-export const generateMetadata = pageMetadata({ alternates: { canonical: "/" } });
+export const generateMetadata = pageMetadata({
+  alternates: { canonical: "/" },
+  title: "Find Jobs and Hire in Nepal",
+  description: "Find jobs across all 77 districts of Nepal. No CV needed: make a profile, match with employers and chat directly.",
+});
 
 export default function HomePage() {
   return (

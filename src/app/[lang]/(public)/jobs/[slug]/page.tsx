@@ -11,6 +11,7 @@ import { JOB_LOCATIONS, type JobLocation } from "@/features/jobs/locations";
 import { getJob, getJobs } from "@/features/jobs/queries";
 import type { JobDetail } from "@/features/jobs/types";
 import { getT } from "@/i18n/server";
+import { publicPageMetadata } from "@/lib/seo";
 
 type Props = PageProps<"/[lang]/jobs/[slug]">;
 
@@ -23,18 +24,21 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const tr = await getT();
-  const path = `/jobs/${slug}`;
-  const alternates = { canonical: tr.lang === "ne" ? `/ne${path}` : path, languages: { en: path, ne: `/ne${path}` } };
+  const path = `/jobs/${encodeURIComponent(slug)}`;
   const location = findLocation(slug);
-  if (location) return { title: tr("Jobs in {0}", location.name), description: tr(location.lead), alternates };
+  if (location) {
+    const title = tr("Jobs in {0}", tr(location.name));
+    const description = tr(location.lead);
+    return { title, description, ...publicPageMetadata(path, tr.lang, title, description) };
+  }
+
   const job = await getJob(slug);
-  if (!job || job === "missing") return { title: tr("Job not found"), robots: { index: false } };
-  return {
-    title: tr("{0} at {1}", job.title, job.company),
-    description: `${job.title} in ${job.location}. ${job.description.replace(/\s+/g, " ").slice(0, 120)}`,
-    alternates,
-    openGraph: job.image ? { images: [job.image] } : undefined,
-  };
+  if (job === "missing") return { title: tr("Job not found"), robots: { index: false } };
+  if (!job) return { title: tr("Jobs aren't loading right now") };
+
+  const title = job.company ? tr("{0} at {1}", job.title, job.company) : job.title;
+  const description = tr("{0} in {1}. {2}", job.title, job.location, job.description.replace(/\s+/g, " ").trim().slice(0, 120)).trim();
+  return { title, description, ...publicPageMetadata(path, tr.lang, title, description, job.image) };
 }
 
 async function LocationResults({ location }: { location: JobLocation }) {

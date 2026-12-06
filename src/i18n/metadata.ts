@@ -1,5 +1,6 @@
 import "server-only";
 import type { Metadata } from "next";
+import { publicPageMetadata } from "@/lib/seo";
 import { getT } from "./server";
 
 type Plain = Omit<Metadata, "title" | "description"> & { title?: string; description?: string };
@@ -8,12 +9,12 @@ type Plain = Omit<Metadata, "title" | "description"> & { title?: string; descrip
 export const pageMetadata = (meta: Plain) => async (): Promise<Metadata> => {
   const t = await getT();
   const path = meta.alternates?.canonical;
+  const title = meta.title && t(meta.title);
+  const description = meta.description && t(meta.description);
   return {
     ...meta,
-    ...(meta.title && { title: t(meta.title) }),
-    ...(meta.description && { description: t(meta.description) }),
-    ...(typeof path === "string" && {
-      alternates: { canonical: t.lang === "ne" ? `/ne${path === "/" ? "" : path}` : path, languages: { en: path, ne: `/ne${path === "/" ? "" : path}` } },
-    }),
+    ...(title && { title }),
+    ...(description && { description }),
+    ...(typeof path === "string" && title && description && publicPageMetadata(path, t.lang, title, description)),
   };
 };
