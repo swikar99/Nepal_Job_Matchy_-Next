@@ -59,8 +59,7 @@ export function JobsBrowser<T extends Job>({ jobs, filters, base, now, card }: {
   const shared = { base, filters, groups, active: chips.length, total: matches.length };
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)]">
-      <FilterSidebar {...shared} />
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_19rem]">
       <div className="min-w-0 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p role="status" className="text-lg text-muted-foreground"><span className="font-heading text-3xl font-bold text-foreground tabular-nums">{matches.length}</span>{" "}{tr("{0} found", matches.length === 1 ? "job" : "jobs")}</p>
@@ -79,7 +78,7 @@ export function JobsBrowser<T extends Job>({ jobs, filters, base, now, card }: {
           </ul>
         )}
         {matches.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-5">
             {matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((job, i) => <li key={job.slug}>{card(job, i < FIRST_ROW)}</li>)}
           </ul>
         ) : (
@@ -93,6 +92,7 @@ export function JobsBrowser<T extends Job>({ jobs, filters, base, now, card }: {
           </nav>
         )}
       </div>
+      <FilterSidebar {...shared} />
     </div>
   );
 }

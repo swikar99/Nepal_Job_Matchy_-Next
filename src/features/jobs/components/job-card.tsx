@@ -35,7 +35,7 @@ export function JobCard({ job, href = `/jobs/${job.slug}`, action, footer, eager
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card shadow-soft transition-[box-shadow,translate,border-color] duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lift has-focus-visible:ring-3 has-focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-[16/10] overflow-hidden bg-primary-50">
         <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
-          <JobImage job={job} eager={eager} sizes="(min-width: 1536px) 20vw, (min-width: 1024px) 27vw, (min-width: 640px) 40vw, 100vw" />
+          <JobImage job={job} eager={eager} sizes="(min-width: 1536px) 25vw, (min-width: 640px) 40vw, 100vw" />
         </div>
         {action && <div className="absolute top-3 right-3 z-10">{action}</div>}
       </div>
@@ -55,7 +55,7 @@ export function JobCard({ job, href = `/jobs/${job.slug}`, action, footer, eager
           {WORK_TYPES[job.workType] && <span className={tag}>{tr(WORK_TYPES[job.workType])}</span>}
           {WORK_STYLES[job.workStyle] && <span className={tag}>{tr(WORK_STYLES[job.workStyle])}</span>}
         </div>
-        <p className="mt-auto pt-5 font-heading text-lg font-semibold text-foreground">{job.salary}</p>
+        <p className="mt-auto pt-5 font-heading text-base font-semibold text-foreground">{tr(job.salary)}</p>
         {footer}
       </div>
     </article>

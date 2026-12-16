@@ -24,10 +24,23 @@ const npr = (n: number) => `NPR ${n.toLocaleString("en-IN")}`;
 /** Employers' own salary text wins over the numeric columns, which are often stale. */
 export function formatSalary(text?: string | null, min?: number | null, max?: number | null) {
   const own = text?.trim();
-  if (own) return /^\d+$/.test(own) ? npr(Number(own)) : own;
+  const bare = own?.match(/^(\d+)\s*(\+?)$/);
+  if (bare) return npr(Number(bare[1])) + bare[2];
+  if (own) return own;
   if (min && max && min !== max) return `${npr(min)} – ${max.toLocaleString("en-IN")}`;
   const single = max ?? min;
   return single ? npr(single) : "Negotiable";
+}
+
+const SHOWN_ABOVE = 25_000;
+
+/** Salary as the public sees it: hidden unless it goes above NPR 25,000. "25000+" counts as above. Translate the result. */
+export function publicSalary(salary: string) {
+  const plain = salary.replace(/(\d),(?=\d)/g, "$1").trim();
+  const highest = Math.max(0, ...(plain.match(/\d+/g) ?? []).map(Number));
+  const openEnded = /\d\s*\+/.test(plain);
+  if (highest < SHOWN_ABOVE || (highest === SHOWN_ABOVE && !openEnded)) return "Salary not disclosed";
+  return salary;
 }
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {

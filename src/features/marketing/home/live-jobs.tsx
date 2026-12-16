@@ -48,7 +48,7 @@ export async function LatestJobs() {
         </div>
         <div className="mt-6 sm:mt-8">
           {jobs ? (
-            <ul className="grid auto-rows-[clamp(10rem,46vw,14rem)] grid-cols-2 gap-3 sm:auto-rows-[clamp(12rem,28vw,16rem)] sm:gap-4 lg:auto-rows-[clamp(12rem,15vw,20rem)] lg:grid-cols-4">
+            <ul className="grid auto-rows-[clamp(12.5rem,50vw,15rem)] grid-cols-2 gap-3 sm:auto-rows-[clamp(13.5rem,28vw,16rem)] sm:gap-4 lg:auto-rows-[clamp(13.5rem,15vw,20rem)] lg:grid-cols-4">
               {jobs.map((job, i) => (
                 <li key={job.slug} className={cn("reveal", span(i, jobs.length))} style={{ "--i": i % 4 } as React.CSSProperties}>
                   <JobPhotoCard
@@ -76,7 +76,7 @@ export function LatestJobsSkeleton() {
   const tr = useT();
   return (
     <Container className="py-[clamp(2.5rem,4.5vw,6rem)]">
-      <div role="status" className="grid auto-rows-[clamp(10rem,46vw,14rem)] grid-cols-2 gap-3 sm:auto-rows-[clamp(12rem,28vw,16rem)] sm:gap-4 lg:auto-rows-[clamp(12rem,15vw,20rem)] lg:grid-cols-4">
+      <div role="status" className="grid auto-rows-[clamp(12.5rem,50vw,15rem)] grid-cols-2 gap-3 sm:auto-rows-[clamp(13.5rem,28vw,16rem)] sm:gap-4 lg:auto-rows-[clamp(13.5rem,15vw,20rem)] lg:grid-cols-4">
         <span className="sr-only">{tr("Loading jobs")}</span>
         {MOSAIC.map((span, i) => <Skeleton key={i} className={cn("rounded-3xl", span)} />)}
       </div>

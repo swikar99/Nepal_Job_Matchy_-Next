@@ -130,7 +130,7 @@ export function Strength({ value, className }: { value: number; className?: stri
   const tr = useT();
   return (
     <div className={className}>
-      <div className="flex items-baseline justify-between text-sm"><span>{tr("Profile strength")}</span><span className="font-heading text-lg font-bold tabular-nums">{value}%</span></div>
+      <div className="flex items-baseline justify-between text-sm"><span className="px-3 py-1">{tr("Profile strength")}</span><span className="font-heading text-lg font-bold tabular-nums">{value}%</span></div>
       <div role="progressbar" aria-label={tr("Profile strength")} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="mt-2 h-2.5 overflow-hidden rounded-full bg-current/15">
         <div className="h-full rounded-full bg-accent" style={{ width: `${value}%` }} />
       </div>

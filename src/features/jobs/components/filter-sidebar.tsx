@@ -125,7 +125,7 @@ export function FilterPanel(props: Props) {
           <SlidersHorizontalIcon aria-hidden />{" "}{tr("Filters{0}", props.active > 0 && ` (${props.active})`)}
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[88%]! overflow-y-auto sm:max-w-sm">
+      <SheetContent side="right" className="w-[88%]! overflow-y-auto sm:max-w-sm">
         <SheetHeader>
           <SheetTitle className="text-xl font-bold">{tr("Filters")}</SheetTitle>
           <SheetDescription>{tr("{0} {1} found", props.total, props.total === 1 ? "job" : "jobs")}</SheetDescription>

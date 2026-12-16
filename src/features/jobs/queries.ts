@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { ApiError, apiGet, mediaUrl } from "@/lib/api/server";
 import { cleanHtml, isTidy } from "@/features/rich-text/clean";
-import { formatSalary, tidyLocation } from "./format";
+import { formatSalary, publicSalary, tidyLocation } from "./format";
 import type { Job, JobDetail } from "./types";
 
 export type ApiJob = {
@@ -81,7 +81,8 @@ export async function getJobs(): Promise<Job[] | null> {
     cacheLife("minutes");
     return jobs
       .filter((j) => j.slug)
-      .map(toJob);
+      .map(toJob)
+      .map((job) => ({ ...job, salary: publicSalary(job.salary) }));
   } catch {
     cacheLife("seconds");
     return null;
@@ -116,7 +117,9 @@ export async function getJob(slug: string): Promise<JobDetail | "missing" | null
   try {
     const job = await apiGet<ApiJob>(`/api/jobs/${encodeURIComponent(slug)}/`);
     cacheLife("minutes");
-    return toJobDetail(job, slug);
+    const detail = toJobDetail(job, slug);
+    // Signed-in pages read jobs through their own queries and show the real salary.
+    return { ...detail, salary: publicSalary(detail.salary), minSalary: null, maxSalary: null };
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       cacheLife("minutes");

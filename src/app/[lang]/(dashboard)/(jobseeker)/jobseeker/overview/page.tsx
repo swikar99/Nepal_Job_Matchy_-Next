@@ -31,20 +31,24 @@ async function Overview() {
   ];
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className=" wspace-y-6 sm:space-y-8">
       <section className="bg-stage relative isolate grid grid-cols-1 items-end gap-8 overflow-hidden rounded-[2rem] p-6 text-white shadow-lift sm:p-10 xl:grid-cols-[minmax(0,1fr)_20rem_auto]">
         <Rings className="-top-24 -right-32 -z-10 w-[34rem] text-white/[0.05]" />
         <div>
-          <h1 className="font-heading text-3xl leading-tight font-bold tracking-[-0.025em] sm:text-4xl xl:text-5xl">{first ? tr("Hello, {0}", first) : tr("Hello")}</h1>
-          <p className="mt-3 text-lg text-primary-100">
-            {profile.strength < 100 ? tr("A fuller profile gets you better matches.") : tr("Your profile is complete and ready to match.")}
+          <h1 className="font-heading text-3xl leading-tight font-bold tracking-[-0.025em] sm:text-4xl xl:text-5xl whitespace-nowrap">{first ? tr("Hello, {0}", first) : tr("Hello")}</h1>
+          <p className="mt-3 text-lg text-primary-100 whitespace-nowrap">
+            {profile.strength < 100 ? tr("A full profile gets you better matches.") : tr("Your profile is complete and ready to match.")}
           </p>
-          <Button asChild size="xl" variant="accent" className="mt-7">
+          <div className="flex flex-col-6 gap-4 whitespace-nowrap  mt-1">
+
+          <Button asChild size="xl" variant="accent" className="flex flex-col-6 mt-4 gap-2 whitespace-nowrap">
             <Link href={profile.strength < 100 ? "/jobseeker/profile/edit" : "/jobseeker/jobs"}>{profile.strength < 100 ? tr("Complete your profile") : tr("Find jobs")}</Link>
           </Button>
+          <Strength value={profile.strength} className="rounded-3xl bg-white/10 p-2 px-5" />
+</div>
         </div>
-        <Strength value={profile.strength} className="rounded-2xl bg-white/10 p-5" />
-        <Image src="/images/mascot.webp" alt="" width={700} height={700} loading="eager" className="w-44 max-xl:hidden" />
+            
+        <Image src="/images/mascot.webp" alt="" width={700} height={700} loading="eager" className="w-44 max-xl:hidden mx-35" />
       </section>
 
       <StatTiles stats={stats} />

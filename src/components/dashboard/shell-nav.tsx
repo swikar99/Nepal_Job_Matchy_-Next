@@ -34,7 +34,7 @@ function Links({ role, pathname, onPick, dark }: { role: Role; pathname?: string
                 dark && SHORT,
                 on ? (dark ? "bg-accent text-primary-900" : "bg-primary text-white") : dark ? "text-primary-100 hover:bg-white/10 hover:text-white" : "text-foreground/80 hover:bg-primary-50 hover:text-primary",
               )}>
-              <Icon aria-hidden className="size-5" /> {tr(label)}
+              <Icon aria-hidden className="size-3" /> {tr(label)}
             </Link>
           </li>
         );
@@ -61,7 +61,7 @@ const CurrentSideNav = ({ role }: { role: Role }) => <SideNavBody role={role} pa
 const SideNavBody = ({ role, pathname }: { role: Role; pathname?: string }) => {
   const tr = useT();
   return (
-  <nav aria-label={tr("Dashboard")} className="rounded-[2rem] bg-primary-900 p-4 text-white shadow-lift">
+  <nav aria-label={tr("Dashboard")} className="w-full rounded-[2rem] bg-primary-900 p-4 text-white shadow-lift">
     <Links role={role} pathname={pathname} dark />
     <div className="mt-3 border-t border-white/15 pt-3"><LogOut dark /></div>
   </nav>
